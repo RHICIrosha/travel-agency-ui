@@ -5,40 +5,78 @@
 @tailwind utilities;
 */
 
+/* ════════════════════════════════════════════════════════════
+   ZENORA TRAVELS — COMPLETE PROFESSIONAL PALETTE
+   ════════════════════════════════════════════════════════════
+   Background:       #0B0F0D
+   Secondary BG:     #101614
+   Forest Tint:      #16211B
+   Card BG:          #121816
+   Border/Divider:   #2A362F
+   Gold Accent:      #C9A24A
+   Gold Hover:       #D9B867
+   White Text:       #F4F2EC
+   Secondary Text:   #B8BEB7
+   Grid:             rgba(255,255,255,0.035)
+   Top-left glow:    #2D4637 @ 18–20% opacity
+   Center-right glow:#1E3027 @ 15% opacity
+   ════════════════════════════════════════════════════════════ */
+
 @layer base {
     :root {
         color-scheme: dark;
+
+        --color-bg-primary:    #0B0F0D;
+        --color-bg-secondary:  #101614;
+        --color-bg-forest:     #16211B;
+        --color-bg-card:       #121816;
+        --color-border:        #2A362F;
+        --color-gold:          #C9A24A;
+        --color-gold-hover:    #D9B867;
+        --color-text-primary:  #F4F2EC;
+        --color-text-secondary:#B8BEB7;
+        --color-grid:          rgba(255,255,255,0.035);
+        --color-glow-tl:       rgba(45, 70, 55, 0.19);
+        --color-glow-cr:       rgba(30, 48, 39, 0.15);
     }
 
     body {
         margin: 0;
         min-height: 100vh;
+        background-color: var(--color-bg-primary);
         background:
-            radial-gradient(circle at top left, rgba(250, 204, 21, 0.25), transparent 30%),
-            radial-gradient(circle at 85% 10%, rgba(34, 197, 94, 0.25), transparent 25%),
-            linear-gradient(180deg, #092b18 0%, #05180d 45%, #020a05 100%);
+            radial-gradient(ellipse 55% 45% at 0% 0%,   rgba(45,70,55,0.19) 0%, transparent 55%),
+            radial-gradient(ellipse 45% 50% at 75% 30%, rgba(30,48,39,0.15) 0%, transparent 50%),
+            radial-gradient(circle at 50% 20%,
+                #1A2B22 0%,
+                #111816 35%,
+                #0B0F0D 75%,
+                #070909 100%
+            );
         background-attachment: fixed;
-        color: #f0fdf4;
+        color: var(--color-text-primary);
         font-family: Arial, Helvetica, sans-serif;
-        background-color: #092b18; /* Fallback */
     }
 }
 
 @layer components {
+    /* ── Glass panel — uses forest-tinted dark glass ── */
     .glass-panel {
-        background: rgba(8, 36, 20, 0.65);
-        border: 1px solid rgba(34, 197, 94, 0.2);
+        background: rgba(18, 24, 22, 0.70);
+        border: 1px solid rgba(42, 54, 47, 0.80);
         backdrop-filter: blur(22px);
         -webkit-backdrop-filter: blur(22px);
     }
 
+    /* ── Grid pattern overlay using the spec value ── */
     .grid-pattern {
         background-image:
-            linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            linear-gradient(var(--color-grid) 1px, transparent 1px),
+            linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
         background-size: 56px 56px;
     }
 
+    /* ── Shine border — gold tinted ── */
     .shine-border {
         position: relative;
     }
@@ -49,7 +87,11 @@
         inset: 0;
         border-radius: inherit;
         padding: 1px;
-        background: linear-gradient(135deg, rgba(34, 197, 94, 0.5), rgba(250, 204, 21, 0.4), rgba(16, 185, 129, 0.5));
+        background: linear-gradient(135deg,
+            rgba(201, 162, 74, 0.35),
+            rgba(42, 54, 47, 0.50),
+            rgba(201, 162, 74, 0.25)
+        );
         mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         mask-composite: exclude;
@@ -102,4 +144,12 @@
     .delay-200 { transition-delay: 200ms; }
     .delay-300 { transition-delay: 300ms; }
     .delay-400 { transition-delay: 400ms; }
+
+    /* ── Palette utility classes ── */
+    .text-gold          { color: var(--color-gold); }
+    .text-gold-hover:hover { color: var(--color-gold-hover); }
+    .text-secondary     { color: var(--color-text-secondary); }
+    .bg-card            { background-color: var(--color-bg-card); }
+    .bg-forest          { background-color: var(--color-bg-forest); }
+    .border-brand       { border-color: var(--color-border); }
 }

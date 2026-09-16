@@ -4,13 +4,13 @@
 <style>
 .legal-badge {
     display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(250,204,21,.1); border: 1px solid rgba(250,204,21,.25);
+    background: rgba(201,162,74,.1); border: 1px solid rgba(201,162,74,.25);
     border-radius: 99px; padding: 6px 16px;
     font-size: .72rem; font-weight: 700; letter-spacing: .12em;
-    text-transform: uppercase; color: #facc15;
+    text-transform: uppercase; color: #C9A24A;
 }
 .legal-hero {
-    background: linear-gradient(135deg, rgba(250,204,21,.05) 0%, rgba(52,211,153,.04) 100%);
+    background: linear-gradient(135deg, rgba(201,162,74,.05) 0%, rgba(201,162,74,.04) 100%);
     border-bottom: 1px solid rgba(255,255,255,.07);
 }
 .toc-card {
@@ -31,7 +31,7 @@
     border-radius: 1.5rem; padding: 2.25rem;
     transition: border-color .3s; scroll-margin-top: 8rem;
 }
-.section-card:hover { border-color: rgba(250,204,21,.2); }
+.section-card:hover { border-color: rgba(201,162,74,.2); }
 .section-card h2 {
     font-size: 1.2rem; font-weight: 700; color: #fff;
     display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;
@@ -39,7 +39,7 @@
 .section-icon {
     width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    background: rgba(250,204,21,.1); border: 1px solid rgba(250,204,21,.2);
+    background: rgba(201,162,74,.1); border: 1px solid rgba(201,162,74,.2);
     font-size: 1rem;
 }
 .section-card p { color: rgba(255,255,255,.6); font-size: .875rem; line-height: 1.85; margin-bottom: .85rem; }
@@ -49,13 +49,13 @@
     display: flex; align-items: flex-start; gap: 8px;
     font-size: .875rem; color: rgba(255,255,255,.6); line-height: 1.7;
 }
-.section-card ul li::before { content: '✦'; color: #facc15; font-size: .65rem; margin-top: 5px; flex-shrink: 0; }
+.section-card ul li::before { content: '✦'; color: #C9A24A; font-size: .65rem; margin-top: 5px; flex-shrink: 0; }
 .highlight-box {
-    background: rgba(52,211,153,.06); border: 1px solid rgba(52,211,153,.18);
+    background: rgba(201,162,74,.06); border: 1px solid rgba(201,162,74,.18);
     border-radius: 1rem; padding: 1rem 1.25rem; margin: 1rem 0;
     font-size: .8rem; color: rgba(255,255,255,.65); line-height: 1.7;
 }
-.highlight-box strong { color: #34d399; }
+.highlight-box strong { color: #C9A24A; }
 .warning-box {
     background: rgba(248,113,113,.06); border: 1px solid rgba(248,113,113,.2);
     border-radius: 1rem; padding: 1rem 1.25rem; margin: 1rem 0;
@@ -63,9 +63,9 @@
 }
 .safe-badge {
     display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(250,204,21,.1); border: 1px solid rgba(250,204,21,.2);
+    background: rgba(201,162,74,.1); border: 1px solid rgba(201,162,74,.2);
     border-radius: 99px; padding: 5px 12px;
-    font-size: .75rem; color: #facc15; font-weight: 600;
+    font-size: .75rem; color: #C9A24A; font-weight: 600;
 }
 </style>
 

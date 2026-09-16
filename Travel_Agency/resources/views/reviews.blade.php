@@ -8,7 +8,7 @@
 
 /* ── Animated gradient heading ──────────────────────────── */
 .gradient-text {
-    background: linear-gradient(135deg, #facc15 0%, #34d399 50%, #facc15 100%);
+    background: linear-gradient(135deg, #C9A24A 0%, #D9B867 50%, #C9A24A 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -47,17 +47,17 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 0%, rgba(52,211,153,.12) 0%, transparent 70%);
+    background: radial-gradient(circle at 50% 0%, rgba(201,162,74,.12) 0%, transparent 70%);
     opacity: 0;
     transition: opacity .3s;
 }
-.stat-card:hover { transform: translateY(-5px); border-color: rgba(52,211,153,.4); }
+.stat-card:hover { transform: translateY(-5px); border-color: rgba(201,162,74,.4); }
 .stat-card:hover::before { opacity: 1; }
 
 /* ── Rating bar ─────────────────────────────────────────── */
 .rating-bar-wrap { display:flex; align-items:center; gap:8px; }
 .rating-bar-bg { flex:1; height:6px; border-radius:99px; background:rgba(255,255,255,.1); overflow:hidden; }
-.rating-bar-fill { height:100%; border-radius:99px; background: linear-gradient(90deg,#facc15,#f59e0b); transition: width 1s cubic-bezier(.4,0,.2,1); }
+.rating-bar-fill { height:100%; border-radius:99px; background: linear-gradient(90deg,#C9A24A,#f59e0b); transition: width 1s cubic-bezier(.4,0,.2,1); }
 
 /* ── Filter pills ───────────────────────────────────────── */
 .filter-section {
@@ -79,10 +79,10 @@
 }
 .filter-pill:hover { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.3); }
 .filter-pill.active {
-    background: linear-gradient(135deg,rgba(52,211,153,.25),rgba(250,204,21,.15));
-    border-color: #34d399;
+    background: linear-gradient(135deg,rgba(201,162,74,.25),rgba(201,162,74,.15));
+    border-color: #C9A24A;
     color: #fff;
-    box-shadow: 0 0 16px rgba(52,211,153,.2);
+    box-shadow: 0 0 16px rgba(201,162,74,.2);
 }
 .filter-pill.active-danger {
     background: linear-gradient(135deg,rgba(248,113,113,.2),rgba(239,68,68,.1));
@@ -102,7 +102,7 @@
     outline: none;
     cursor: pointer;
 }
-.sort-select option { background: #064e3b; }
+.sort-select option { background: #0B0F0D; }
 
 /* ── Review card ────────────────────────────────────────── */
 .review-card {
@@ -122,16 +122,16 @@
 .review-card::after {
     content: '';
     position: absolute; top: 0; left: 0; right: 0; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(52,211,153,.4), transparent);
+    background: linear-gradient(90deg, transparent, rgba(201,162,74,.4), transparent);
     opacity: 0; transition: opacity .3s;
 }
-.review-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,.35); border-color: rgba(52,211,153,.2); }
+.review-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,.35); border-color: rgba(201,162,74,.2); }
 .review-card:hover::after { opacity: 1; }
 .review-card.hidden-card { display: none !important; }
 
 /* Rating glow colors */
-.rating-5 { --card-glow: rgba(250,204,21,.08); }
-.rating-4 { --card-glow: rgba(52,211,153,.06); }
+.rating-5 { --card-glow: rgba(201,162,74,.08); }
+.rating-4 { --card-glow: rgba(201,162,74,.06); }
 .rating-3 { --card-glow: rgba(96,165,250,.06); }
 .rating-2 { --card-glow: rgba(251,146,60,.06); }
 .rating-1 { --card-glow: rgba(248,113,113,.06); }
@@ -147,7 +147,7 @@
 
 /* ── Stars ──────────────────────────────────────────────── */
 .stars-display { display: flex; gap: 2px; }
-.star-filled { color: #facc15; font-size: 1rem; }
+.star-filled { color: #C9A24A; font-size: 1rem; }
 .star-empty  { color: rgba(255,255,255,.15); font-size: 1rem; }
 
 /* ── Review images ──────────────────────────────────────── */
@@ -159,7 +159,7 @@
     border: 2px solid rgba(255,255,255,.12);
     transition: transform .25s, border-color .25s, box-shadow .25s;
 }
-.review-img-item:hover { transform: scale(1.08); border-color: #34d399; box-shadow: 0 6px 24px rgba(52,211,153,.3); }
+.review-img-item:hover { transform: scale(1.08); border-color: #C9A24A; box-shadow: 0 6px 24px rgba(201,162,74,.3); }
 
 /* ── "No results" state ─────────────────────────────────── */
 #no-results {
@@ -199,7 +199,7 @@
     font-size: .875rem; outline: none;
     transition: border-color .2s, background .2s, box-shadow .2s;
 }
-.rev-input:focus { border-color: #34d399; background: rgba(52,211,153,.06); box-shadow: 0 0 0 3px rgba(52,211,153,.1); }
+.rev-input:focus { border-color: #C9A24A; background: rgba(201,162,74,.06); box-shadow: 0 0 0 3px rgba(201,162,74,.1); }
 .rev-input::placeholder { color: rgba(255,255,255,.28); }
 
 /* ── Star Picker ────────────────────────────────────────── */
@@ -208,7 +208,7 @@
 .star-picker label { font-size: 2.25rem; cursor: pointer; color: rgba(255,255,255,.18); transition: color .15s, transform .2s; }
 .star-picker input:checked ~ label,
 .star-picker label:hover,
-.star-picker label:hover ~ label { color: #facc15; transform: scale(1.2); }
+.star-picker label:hover ~ label { color: #C9A24A; transform: scale(1.2); }
 
 /* ── Emoji picker ───────────────────────────────────────── */
 .emoji-row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -220,7 +220,7 @@
     line-height: 1;
 }
 .emoji-btn:hover { transform: scale(1.2); background: rgba(255,255,255,.14); }
-.emoji-btn.selected { border-color: #facc15; background: rgba(250,204,21,.15); transform: scale(1.15); }
+.emoji-btn.selected { border-color: #C9A24A; background: rgba(201,162,74,.15); transform: scale(1.15); }
 
 /* ── Drop zone ──────────────────────────────────────────── */
 .drop-zone {
@@ -228,7 +228,7 @@
     padding: 2rem; text-align: center; cursor: pointer;
     transition: border-color .2s, background .2s; position: relative;
 }
-.drop-zone:hover, .drop-zone.dragging { border-color: #34d399; background: rgba(52,211,153,.06); }
+.drop-zone:hover, .drop-zone.dragging { border-color: #C9A24A; background: rgba(201,162,74,.06); }
 .drop-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
 .img-preview-grid { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 .img-thumb { position: relative; width: 88px; height: 88px; border-radius: 12px; overflow: hidden; border: 2px solid rgba(255,255,255,.2); }
@@ -243,8 +243,8 @@
 
 /* ── Submit form section ────────────────────────────────── */
 .form-section {
-    background: linear-gradient(145deg, rgba(52,211,153,.06) 0%, rgba(250,204,21,.04) 100%);
-    border: 1px solid rgba(52,211,153,.15);
+    background: linear-gradient(145deg, rgba(201,162,74,.06) 0%, rgba(201,162,74,.04) 100%);
+    border: 1px solid rgba(201,162,74,.15);
     border-radius: 2rem;
     padding: 2.5rem;
 }
@@ -252,9 +252,9 @@
 /* ── Toast ──────────────────────────────────────────────── */
 .toast {
     position: fixed; bottom: 2rem; right: 2rem; z-index: 8888;
-    background: linear-gradient(135deg,#064e3b,#065f46);
-    border: 1px solid #34d399;
-    color: #d1fae5; border-radius: 1rem;
+    background: linear-gradient(135deg, #121816, #16211B);
+    border: 1px solid #C9A24A;
+    color: #F4F2EC; border-radius: 1rem;
     padding: 1rem 1.5rem; font-size: .875rem;
     box-shadow: 0 16px 48px rgba(0,0,0,.5);
     display: flex; align-items: center; gap: .75rem;
@@ -263,12 +263,43 @@
 }
 @keyframes slideInRight { from{transform:translateX(120%);opacity:0} to{transform:translateX(0);opacity:1} }
 
+/* ── See-more expand/collapse ───────────────────────────── */
+.review-text-content {
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(.4,0,.2,1);
+    max-height: 6em; /* ~4 lines */
+}
+.review-text-content.expanded {
+    max-height: 600px;
+}
+.see-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #C9A24A;
+    background: rgba(201,162,74,.08);
+    border: 1px solid rgba(201,162,74,.20);
+    border-radius: 99px;
+    padding: 3px 10px;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: background .2s, color .2s;
+    line-height: 1.6;
+}
+.see-more-btn:hover { background: rgba(201,162,74,.18); color: #D9B867; }
+.see-more-btn .arrow { display: inline-block; transition: transform .35s; font-style: normal; }
+.see-more-btn.expanded .arrow { transform: rotate(180deg); }
+
 /* ── Results count badge ────────────────────────────────── */
 #results-count {
     display: inline-flex; align-items: center;
-    background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.25);
+    background: rgba(201,162,74,.12); border: 1px solid rgba(201,162,74,.25);
     border-radius: 99px; padding: 4px 14px;
-    font-size: .78rem; color: #34d399; font-weight: 600;
+    font-size: .78rem; color: #C9A24A; font-weight: 600;
     transition: all .3s;
 }
 </style>
@@ -279,7 +310,7 @@
 <main class="relative z-10 overflow-hidden pt-32 pb-24 mx-auto max-w-7xl px-6 lg:px-10">
 
     {{-- Decorative blobs --}}
-    <div class="pointer-events-none absolute -top-32 -left-40 w-[700px] h-[700px] bg-emerald-500/8 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute -top-32 -left-40 w-[700px] h-[700px] bg-[#2A362F]/15 rounded-full blur-3xl"></div>
     <div class="pointer-events-none absolute top-80 -right-24 w-[500px] h-[500px] bg-yellow-400/8 rounded-full blur-3xl"></div>
     <div class="pointer-events-none absolute bottom-0 left-1/2 w-[600px] h-[400px] bg-purple-500/5 rounded-full blur-3xl -translate-x-1/2"></div>
 
@@ -292,7 +323,7 @@
 
     {{-- ══ HERO HEADER ══ --}}
     <div class="mb-14 max-w-3xl">
-        <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[.15em] uppercase text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 rounded-full px-5 py-2 mb-6">
+        <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[.15em] uppercase text-[#C9A24A] bg-emerald-400/10 border border-emerald-400/20 rounded-full px-5 py-2 mb-6">
             <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
             Traveller Stories
         </div>
@@ -342,7 +373,7 @@
                 <div class="text-white/50 text-xs">out of 5.0 average</div>
             </div>
             <div class="stat-card">
-                <div class="text-3xl font-black text-emerald-400 mb-1">{{ $totalReviews }}</div>
+                <div class="text-3xl font-black text-[#C9A24A] mb-1">{{ $totalReviews }}</div>
                 <div class="text-white/45 text-xs">Reviews</div>
             </div>
             <div class="stat-card">
@@ -439,7 +470,7 @@
             <div class="text-6xl mb-4">🌟</div>
             <p class="text-white font-bold text-xl mb-2">No reviews yet</p>
             <p class="text-white/40 text-sm mb-6">Be the first adventurer to share their experience!</p>
-            <a href="#submit-review" class="inline-flex items-center gap-2 px-6 py-3 bg-yellow-400 text-emerald-950 font-bold rounded-full text-sm hover:scale-105 transition">
+            <a href="#submit-review" class="inline-flex items-center gap-2 px-6 py-3 bg-yellow-400 text-[#0B0F0D] font-bold rounded-full text-sm hover:scale-105 transition">
                 Write the First Review →
             </a>
         </div>
@@ -459,7 +490,7 @@
 
                 {{-- Top glow line based on rating --}}
                 <div class="absolute top-0 left-6 right-6 h-px rounded-full"
-                     style="background: linear-gradient(90deg, transparent, {{ $review->rating >= 4 ? '#34d399' : ($review->rating >= 3 ? '#60a5fa' : '#f87171') }}55, transparent)"></div>
+                     style="background: linear-gradient(90deg, transparent, {{ $review->rating >= 4 ? '#C9A24A' : ($review->rating >= 3 ? '#60a5fa' : '#f87171') }}55, transparent)"></div>
 
                 {{-- Header --}}
                 <div class="flex items-start gap-3">
@@ -477,7 +508,7 @@
                         @endif
                         {{-- Rating badge --}}
                         <span class="text-xs font-bold px-2 py-0.5 rounded-full"
-                              style="background: {{ $review->rating >= 4 ? 'rgba(52,211,153,.15)' : ($review->rating >= 3 ? 'rgba(96,165,250,.15)' : 'rgba(248,113,113,.15)') }}; color: {{ $review->rating >= 4 ? '#34d399' : ($review->rating >= 3 ? '#60a5fa' : '#f87171') }}">
+                              style="background: {{ $review->rating >= 4 ? 'rgba(201,162,74,.15)' : ($review->rating >= 3 ? 'rgba(96,165,250,.15)' : 'rgba(248,113,113,.15)') }}; color: {{ $review->rating >= 4 ? '#C9A24A' : ($review->rating >= 3 ? '#60a5fa' : '#f87171') }}">
                             {{ $review->rating }}.0
                         </span>
                     </div>
@@ -491,16 +522,24 @@
                         @endfor
                     </div>
                     @if($review->tour_name)
-                        <span class="text-xs font-medium text-emerald-300 bg-emerald-400/10 border border-emerald-400/15 rounded-full px-3 py-1 max-w-[160px] truncate" title="{{ $review->tour_name }}">
+                        <span class="text-xs font-medium px-3 py-1 max-w-[160px] truncate rounded-full" style="color:#C9A24A; background:rgba(201,162,74,.10); border:1px solid rgba(201,162,74,.20);" title="{{ $review->tour_name }}">
                             ✈ {{ $review->tour_name }}
                         </span>
                     @endif
                 </div>
 
-                {{-- Review text --}}
+                {{-- Review text with See More toggle --}}
                 <div class="relative">
-                    <span class="absolute -top-1 -left-1 text-3xl text-emerald-400/20 font-serif leading-none">"</span>
-                    <p class="text-white/70 text-sm leading-relaxed pl-4 line-clamp-4">{{ $review->review_text }}</p>
+                    <span class="absolute -top-1 -left-1 text-3xl text-[#C9A24A]/20 font-serif leading-none">"</span>
+                    <div class="review-text-content pl-4" id="review-text-{{ $review->id }}">
+                        <p class="text-white/70 text-sm leading-relaxed">{{ $review->review_text }}</p>
+                    </div>
+                    @if(strlen($review->review_text) > 220)
+                    <button class="see-more-btn" onclick="toggleReviewText(this, 'review-text-{{ $review->id }}')">
+                        <span class="label">See More</span>
+                        <em class="arrow">▾</em>
+                    </button>
+                    @endif
                 </div>
 
                 {{-- Images strip --}}
@@ -531,7 +570,7 @@
             <div class="text-4xl mb-3">🔍</div>
             <p class="text-white font-semibold text-lg mb-1">No reviews match this filter</p>
             <p class="text-white/40 text-sm mb-4">Try a different filter or clear the current selection.</p>
-            <button onclick="resetFilters()" class="text-sm text-emerald-400 hover:text-emerald-300 transition underline underline-offset-2">Clear filters</button>
+            <button onclick="resetFilters()" class="text-sm text-[#C9A24A] hover:text-emerald-300 transition underline underline-offset-2">Clear filters</button>
         </div>
     @endif
 
@@ -643,7 +682,7 @@
                                accept="image/jpeg,image/png,image/webp" multiple>
                         <div class="pointer-events-none space-y-2">
                             <div class="text-4xl">📸</div>
-                            <p class="text-white/50 text-sm">Drag & drop photos here, or <span class="text-emerald-400 underline">click to browse</span></p>
+                            <p class="text-white/50 text-sm">Drag & drop photos here, or <span class="text-[#C9A24A] underline">click to browse</span></p>
                             <p class="text-white/25 text-xs">Share the best moments from your journey</p>
                         </div>
                     </div>
@@ -655,8 +694,8 @@
             {{-- Submit --}}
             <div class="mt-8 flex items-center gap-4 flex-wrap">
                 <button type="submit" id="submit-btn"
-                        class="inline-flex items-center gap-2.5 px-9 py-4 text-emerald-950 font-bold rounded-full text-sm transition-all duration-300 hover:scale-105 shadow-xl"
-                        style="background: linear-gradient(135deg,#facc15,#f59e0b); box-shadow: 0 8px 32px rgba(250,204,21,.3)">
+                        class="inline-flex items-center gap-2.5 px-9 py-4 text-[#0B0F0D] font-bold rounded-full text-sm transition-all duration-300 hover:scale-105 shadow-xl"
+                        style="background: linear-gradient(135deg,#C9A24A,#f59e0b); box-shadow: 0 8px 32px rgba(201,162,74,.3)">
                     <span id="submit-text">Submit Review</span>
                     <svg id="submit-spinner" class="hidden animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
@@ -682,8 +721,8 @@
     <div class="toast" id="success-toast" style="transition:opacity .4s">
         <span class="text-2xl">🎉</span>
         <div>
-            <p class="font-bold text-emerald-100">Review Submitted!</p>
-            <p class="text-emerald-300/75 text-xs mt-0.5">{{ session('success') }}</p>
+            <p class="font-bold text-[#F4F2EC]">Review Submitted!</p>
+            <p class="text-xs mt-0.5" style="color:rgba(184,190,183,0.70);">{{ session('success') }}</p>
         </div>
     </div>
     <script>setTimeout(() => { const t = document.getElementById('success-toast'); if(t){t.style.opacity='0';setTimeout(()=>t.remove(),400);} }, 5000);</script>
@@ -694,7 +733,7 @@
 /* ── Floating particles ───────────────────── */
 (function() {
     const container = document.getElementById('particles-container');
-    const colors = ['rgba(52,211,153,.5)','rgba(250,204,21,.4)','rgba(167,139,250,.4)'];
+    const colors = ['rgba(201,162,74,.5)','rgba(201,162,74,.4)','rgba(167,139,250,.4)'];
     for (let i = 0; i < 18; i++) {
         const p = document.createElement('div');
         const size = 3 + Math.random() * 5;
@@ -730,6 +769,16 @@ function closeLightbox() {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
+/* ── See More / Show Less toggle ──────────── */
+function toggleReviewText(btn, id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const isExpanded = el.classList.contains('expanded');
+    el.classList.toggle('expanded', !isExpanded);
+    btn.classList.toggle('expanded', !isExpanded);
+    btn.querySelector('.label').textContent = isExpanded ? 'See More' : 'Show Less';
+}
+
 /* ── Emoji selector ───────────────────────── */
 function selectEmoji(btn) {
     document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
@@ -744,7 +793,7 @@ if (textarea) {
     const update = () => {
         const len = textarea.value.length;
         counter.textContent = `${len} / 2000`;
-        counter.style.color = len > 1800 ? '#f87171' : len > 1500 ? '#facc15' : 'rgba(255,255,255,.25)';
+        counter.style.color = len > 1800 ? '#f87171' : len > 1500 ? '#C9A24A' : 'rgba(255,255,255,.25)';
     };
     textarea.addEventListener('input', update);
     update();

@@ -3,7 +3,7 @@
 @section('content')
 <style>
 .legal-hero {
-    background: linear-gradient(135deg, rgba(96,165,250,.05) 0%, rgba(52,211,153,.04) 100%);
+    background: linear-gradient(135deg, rgba(96,165,250,.05) 0%, rgba(201,162,74,.04) 100%);
     border-bottom: 1px solid rgba(255,255,255,.07);
 }
 .legal-badge {
@@ -36,7 +36,7 @@
 }
 .sitemap-link:hover {
     background: rgba(255,255,255,.08);
-    border-color: rgba(52,211,153,.25);
+    border-color: rgba(201,162,74,.25);
     transform: translateY(-2px);
     box-shadow: 0 8px 32px rgba(0,0,0,.25);
 }
@@ -49,8 +49,8 @@
     transition: background .25s;
 }
 .sitemap-link:hover .sitemap-link-icon {
-    background: rgba(52,211,153,.12);
-    border-color: rgba(52,211,153,.2);
+    background: rgba(201,162,74,.12);
+    border-color: rgba(201,162,74,.2);
 }
 .sitemap-link-text strong {
     display: block; font-size: .82rem; font-weight: 600; color: rgba(255,255,255,.85);
@@ -61,10 +61,10 @@
 
 /* Highlight links */
 .sitemap-link.featured {
-    background: linear-gradient(135deg, rgba(52,211,153,.08), rgba(250,204,21,.04));
-    border-color: rgba(52,211,153,.15);
+    background: linear-gradient(135deg, rgba(201,162,74,.08), rgba(201,162,74,.04));
+    border-color: rgba(201,162,74,.15);
 }
-.sitemap-link.featured .sitemap-link-icon { background: rgba(52,211,153,.15); border-color: rgba(52,211,153,.25); }
+.sitemap-link.featured .sitemap-link-icon { background: rgba(201,162,74,.15); border-color: rgba(201,162,74,.25); }
 
 /* Info panel */
 .info-panel {
@@ -80,7 +80,7 @@
     max-width: 420px; width: 100%;
     transition: border-color .2s;
 }
-.search-bar:focus-within { border-color: #34d399; }
+.search-bar:focus-within { border-color: #C9A24A; }
 .search-bar input {
     background: none; border: none; outline: none;
     color: #fff; font-size: .875rem; flex: 1;
@@ -127,7 +127,7 @@
     {{-- ── MAIN PAGES ── --}}
     <div class="sitemap-section" data-group="main">
         <div class="sitemap-section-title">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <svg class="w-4 h-4 text-[#C9A24A]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
             Main Pages
         </div>
         <div class="sitemap-grid">
@@ -261,7 +261,7 @@
             </div>
             <div class="flex gap-3 flex-wrap">
                 <a href="/contact"
-                   class="inline-flex items-center gap-2 px-5 py-2.5 bg-yellow-400 text-emerald-950 font-bold rounded-full text-sm hover:scale-105 transition-all">
+                   class="inline-flex items-center gap-2 px-5 py-2.5 bg-yellow-400 text-[#0B0F0D] font-bold rounded-full text-sm hover:scale-105 transition-all">
                     📩 Contact Us
                 </a>
                 <a href="/"

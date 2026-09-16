@@ -10,7 +10,7 @@
     .shine-border { position: relative; }
     .shine-border::before {
         content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
-        background: linear-gradient(135deg, rgba(34, 197, 94, 0.5), rgba(250, 204, 21, 0.4), rgba(16, 185, 129, 0.5));
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.5), rgba(201,162,74, 0.4), rgba(16, 185, 129, 0.5));
         mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
         mask-composite: exclude; -webkit-mask-composite: destination-out; pointer-events: none;
@@ -30,7 +30,7 @@
         transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease-in-out;
     }
     .package-card.is-expanded {
-        background-color: rgba(2, 44, 34, 0.4); /* bg-emerald-950/40 */
+        background-color: rgba(2, 44, 34, 0.4); /* bg-[#0B0F0D]/40 */
     }
     .package-card.is-expanded .itinerary-content {
         max-height: 3000px; /* Arbitrary large height to allow content to expand */
@@ -46,7 +46,7 @@
         <h2 class="text-4xl font-bold text-white sm:text-5xl">
             Tours & Destinations
         </h2>
-        <p class="mt-4 text-emerald-100/70 max-w-2xl">
+        <p class="mt-4 text-[#F4F2EC]/70 max-w-2xl">
             Use the filters below to find the perfect tailor made tour, fixed departure, or holiday getaway. 
             Click on any tour card to view the exact routing and day-by-day itinerary.
         </p>
@@ -55,7 +55,7 @@
     <div class="grid gap-10 lg:grid-cols-[280px_1fr] items-start">
         
         <!-- Sidebar Filters -->
-        <aside class="glass-panel shine-border sticky top-24 rounded-[1.5rem] p-6 hidden lg:block bg-emerald-950/20">
+        <aside class="glass-panel shine-border sticky top-24 rounded-[1.5rem] p-6 hidden lg:block bg-[#0B0F0D]/20">
             <div class="mb-6 pb-6 border-b border-emerald-800/50">
                 <h3 class="text-lg font-semibold text-white mb-4">Number of Days</h3>
                 <div class="flex justify-between text-emerald-300 text-sm mb-2 px-1">
@@ -72,17 +72,17 @@
                         <!-- Blade: @foreach($destinations as $dest) -->
                         <label class="flex items-center gap-3 cursor-pointer group">
                             <input type="checkbox" class="hidden peer">
-                            <div class="w-5 h-5 rounded border border-emerald-700 bg-emerald-950/50 peer-checked:bg-yellow-400 peer-checked:border-yellow-400 group-hover:border-yellow-400 flex items-center justify-center transition-colors">
+                            <div class="w-5 h-5 rounded border border-emerald-700 bg-[#0B0F0D]/50 peer-checked:bg-yellow-400 peer-checked:border-yellow-400 group-hover:border-yellow-400 flex items-center justify-center transition-colors">
                                 <svg class="w-3 h-3 text-[#092b18] opacity-0 peer-checked:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                             </div>
-                            <span class="text-emerald-100/80 group-hover:text-white peer-checked:text-white transition-colors text-sm">Sri Lanka</span>
+                            <span class="text-[#F4F2EC]/80 group-hover:text-white peer-checked:text-white transition-colors text-sm">Sri Lanka</span>
                         </label>
                         <label class="flex items-center gap-3 cursor-pointer group">
                             <input type="checkbox" class="hidden peer">
-                            <div class="w-5 h-5 rounded border border-emerald-700 bg-emerald-950/50 peer-checked:bg-yellow-400 peer-checked:border-yellow-400 group-hover:border-yellow-400 flex items-center justify-center transition-colors">
+                            <div class="w-5 h-5 rounded border border-emerald-700 bg-[#0B0F0D]/50 peer-checked:bg-yellow-400 peer-checked:border-yellow-400 group-hover:border-yellow-400 flex items-center justify-center transition-colors">
                                 <svg class="w-3 h-3 text-[#092b18] opacity-0 peer-checked:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                             </div>
-                            <span class="text-emerald-100/80 group-hover:text-white transition-colors text-sm">Maldives</span>
+                            <span class="text-[#F4F2EC]/80 group-hover:text-white transition-colors text-sm">Maldives</span>
                         </label>
                         <!-- @endforeach -->
                     </div>
@@ -94,13 +94,13 @@
                     <div class="space-y-3">
                         <label class="flex items-center gap-3 cursor-pointer group">
                             <input type="checkbox" class="hidden peer">
-                            <div class="w-5 h-5 rounded border border-emerald-700 bg-emerald-950/50 peer-checked:bg-yellow-400 peer-checked:border-yellow-400 transition-colors"></div>
-                            <span class="text-emerald-100/80 group-hover:text-white text-sm">Tailor Made Tours</span>
+                            <div class="w-5 h-5 rounded border border-emerald-700 bg-[#0B0F0D]/50 peer-checked:bg-yellow-400 peer-checked:border-yellow-400 transition-colors"></div>
+                            <span class="text-[#F4F2EC]/80 group-hover:text-white text-sm">Tailor Made Tours</span>
                         </label>
                         <label class="flex items-center gap-3 cursor-pointer group">
                             <input type="checkbox" class="hidden peer">
-                            <div class="w-5 h-5 rounded border border-emerald-700 bg-emerald-950/50 peer-checked:bg-yellow-400 peer-checked:border-yellow-400 transition-colors"></div>
-                            <span class="text-emerald-100/80 group-hover:text-white text-sm">Fixed Departures</span>
+                            <div class="w-5 h-5 rounded border border-emerald-700 bg-[#0B0F0D]/50 peer-checked:bg-yellow-400 peer-checked:border-yellow-400 transition-colors"></div>
+                            <span class="text-[#F4F2EC]/80 group-hover:text-white text-sm">Fixed Departures</span>
                         </label>
                     </div>
                 </div>
@@ -122,7 +122,7 @@
                     <!-- Image Section -->
                     <div class="relative h-64 md:h-full min-h-[250px] w-full overflow-hidden rounded-[1.5rem] group cursor-pointer toggle-btn">
                         <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80" alt="Tour" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#020a05] via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F0D] via-transparent to-transparent"></div>
                         <span class="absolute left-4 bottom-4 px-3 py-1 text-sm font-semibold tracking-wider text-white drop-shadow-md">
                             📍 Sri Lanka
                         </span>
@@ -144,7 +144,7 @@
                             <span class="text-lg font-bold text-yellow-400">From USD 1,500</span>
                         </div>
                         
-                        <p class="mt-4 text-emerald-100/70 leading-relaxed text-sm">
+                        <p class="mt-4 text-[#F4F2EC]/70 leading-relaxed text-sm">
                             A thrilling 10 days dedicated to Sri Lanka's finest national parks and cultural triangles.
                         </p>
 
@@ -161,9 +161,9 @@
 
                         <!-- Expanded Itinerary / Map View (Hidden by default via CSS) -->
                         <div class="itinerary-content">
-                            <div class="mt-8 border-t border-emerald-500/20 pt-8">
+                            <div class="mt-8 border-t border-[#2A362F]/60 pt-8">
                                 <!-- Interactive Map Header -->
-                                <div class="mb-10 bg-emerald-950/40 p-6 rounded-2xl border border-emerald-800/50 relative overflow-hidden">
+                                <div class="mb-10 bg-[#0B0F0D]/40 p-6 rounded-2xl border border-emerald-800/50 relative overflow-hidden">
                                     <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 mix-blend-overlay"></div>
                                     <h4 class="flex items-center justify-center gap-2 mb-6 text-xs font-bold uppercase tracking-widest text-yellow-400 relative z-10">
                                         <span class="text-base">🗺️</span> Interactive Tour Map
@@ -177,7 +177,7 @@
                                                 Colombo
                                             </div>
                                             <div class="w-6 sm:w-10 h-0 border-t-[2px] border-dashed border-yellow-400/40 mx-1 relative">
-                                                <div class="travel-x absolute -top-[3px] w-1.5 h-1.5 bg-yellow-400 rounded-full shadow-[0_0_5px_rgba(250,204,21,1)]" style="animation-delay: 0s;"></div>
+                                                <div class="travel-x absolute -top-[3px] w-1.5 h-1.5 bg-yellow-400 rounded-full shadow-[0_0_5px_rgba(201,162,74,1)]" style="animation-delay: 0s;"></div>
                                             </div>
                                         </div>
                                         <!-- Node 2 -->
@@ -186,7 +186,7 @@
                                                 Minneriya
                                             </div>
                                             <div class="w-6 sm:w-10 h-0 border-t-[2px] border-dashed border-yellow-400/40 mx-1 relative">
-                                                <div class="travel-x absolute -top-[3px] w-1.5 h-1.5 bg-yellow-400 rounded-full shadow-[0_0_5px_rgba(250,204,21,1)]" style="animation-delay: 0.2s;"></div>
+                                                <div class="travel-x absolute -top-[3px] w-1.5 h-1.5 bg-yellow-400 rounded-full shadow-[0_0_5px_rgba(201,162,74,1)]" style="animation-delay: 0.2s;"></div>
                                             </div>
                                         </div>
                                         <!-- Node 3 (Last node, no line after) -->
@@ -202,26 +202,26 @@
                                 <div class="relative pl-2 pb-4">
                                     <!-- Animated Dashed Map Path Line -->
                                     <div class="absolute left-[27px] top-6 bottom-6 w-0 border-l-[3px] border-dashed border-yellow-400/30">
-                                        <div class="travel-y absolute -left-[7.5px] w-3 h-3 bg-yellow-400 rounded-full shadow-[0_0_10px_rgba(250,204,21,1)] z-20"></div>
+                                        <div class="travel-y absolute -left-[7.5px] w-3 h-3 bg-yellow-400 rounded-full shadow-[0_0_10px_rgba(201,162,74,1)] z-20"></div>
                                     </div>
                                     
                                     <div class="flex flex-col gap-8">
                                         <!-- Timeline Item Blade: @foreach($pkg->itinerary as $day) -->
                                         <div class="relative flex items-start gap-8 group">
-                                            <div class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-800 to-emerald-950 border-[2px] border-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.2)] group-hover:bg-yellow-400 transition-colors duration-500">
+                                            <div class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-800 to-emerald-950 border-[2px] border-yellow-400 shadow-[0_0_15px_rgba(201,162,74,0.2)] group-hover:bg-yellow-400 transition-colors duration-500">
                                                 <span class="text-sm group-hover:scale-110 transition-transform duration-300">📍</span>
                                             </div>
                                             
-                                            <div class="flex-1 bg-emerald-950/20 p-5 rounded-2xl border border-emerald-800/30 hover:border-yellow-400/30 transition-all duration-300 hover:bg-emerald-900/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-900/20">
+                                            <div class="flex-1 bg-[#0B0F0D]/20 p-5 rounded-2xl border border-emerald-800/30 hover:border-yellow-400/30 transition-all duration-300 hover:bg-emerald-900/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-900/20">
                                                 <div class="flex items-center gap-3 mb-2">
-                                                    <span class="bg-yellow-400 text-emerald-950 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest">
+                                                    <span class="bg-yellow-400 text-[#0B0F0D] px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest">
                                                         Day 01
                                                     </span>
                                                     <span class="text-xl font-bold text-white">
                                                         Colombo
                                                     </span>
                                                 </div>
-                                                <p class="text-sm text-emerald-100/80 leading-relaxed">
+                                                <p class="text-sm text-[#F4F2EC]/80 leading-relaxed">
                                                     Airport pickup & transfer to Colombo hotel.
                                                 </p>
                                             </div>
@@ -229,17 +229,17 @@
                                         
                                         <!-- Timeline Item 2 -->
                                         <div class="relative flex items-start gap-8 group">
-                                            <div class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-800 to-emerald-950 border-[2px] border-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.2)] group-hover:bg-yellow-400 transition-colors duration-500">
+                                            <div class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-800 to-emerald-950 border-[2px] border-yellow-400 shadow-[0_0_15px_rgba(201,162,74,0.2)] group-hover:bg-yellow-400 transition-colors duration-500">
                                                 <span class="text-sm group-hover:scale-110 transition-transform duration-300">📍</span>
                                             </div>
-                                            <div class="flex-1 bg-emerald-950/20 p-5 rounded-2xl border border-emerald-800/30 hover:border-yellow-400/30 transition-all duration-300 hover:bg-emerald-900/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-900/20">
+                                            <div class="flex-1 bg-[#0B0F0D]/20 p-5 rounded-2xl border border-emerald-800/30 hover:border-yellow-400/30 transition-all duration-300 hover:bg-emerald-900/40 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-900/20">
                                                 <div class="flex items-center gap-3 mb-2">
-                                                    <span class="bg-yellow-400 text-emerald-950 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest">
+                                                    <span class="bg-yellow-400 text-[#0B0F0D] px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest">
                                                         Day 02
                                                     </span>
                                                     <span class="text-xl font-bold text-white">Minneriya</span>
                                                 </div>
-                                                <p class="text-sm text-emerald-100/80 leading-relaxed">
+                                                <p class="text-sm text-[#F4F2EC]/80 leading-relaxed">
                                                     Elephant Gathering at Minneriya National Park.
                                                 </p>
                                             </div>
@@ -250,10 +250,10 @@
 
                                 <!-- Action Buttons -->
                                 <div class="mt-8 flex gap-4 justify-end">
-                                    <button class="toggle-btn rounded-full border border-emerald-600 px-6 py-2 text-sm font-semibold text-emerald-100 transition hover:bg-emerald-900/50">
+                                    <button class="toggle-btn rounded-full border border-emerald-600 px-6 py-2 text-sm font-semibold text-[#F4F2EC] transition hover:bg-emerald-900/50">
                                         Hide Itinerary
                                     </button>
-                                    <button class="rounded-full bg-yellow-400 px-6 py-2 block text-sm font-bold text-emerald-950 transition hover:bg-yellow-300 hover:scale-105">
+                                    <button class="rounded-full bg-yellow-400 px-6 py-2 block text-sm font-bold text-[#0B0F0D] transition hover:bg-yellow-300 hover:scale-105">
                                         Inquire About This Tour
                                     </button>
                                 </div>

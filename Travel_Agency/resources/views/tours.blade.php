@@ -5,7 +5,7 @@
     
     <!-- Page Title -->
     <div class="mb-10 reveal-up">
-        <h1 class="text-4xl font-bold text-white sm:text-5xl">Tours <span class="text-emerald-100/60 font-light">& Destinations</span></h1>
+        <h1 class="text-4xl font-bold text-white sm:text-5xl">Tours <span class="text-[#B8BEB7]/75 font-light">& Destinations</span></h1>
     </div>
 
     <!-- Main Layout Wrapper (Sidebar + Grid) -->
@@ -36,7 +36,7 @@
                     <h3 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Number of Days</h3>
                     <div class="px-2">
                         <input type="range" name="days" min="{{ $minDays }}" max="{{ $maxDays }}" value="{{ request('days', $maxDays) }}" onchange="this.form.submit()" oninput="document.getElementById('days_val').innerText = this.value" class="w-full h-1 bg-white/20 rounded-lg appearance-none cursor-pointer accent-yellow-400">
-                        <div class="flex justify-between text-xs text-emerald-100/60 mt-2 font-medium">
+                        <div class="flex justify-between text-xs text-[#B8BEB7]/75 mt-2 font-medium">
                             <span>{{ $minDays }}</span>
                             <span id="days_val" class="text-white font-bold">{{ request('days', $maxDays) }}</span>
                             <span>{{ $maxDays }}</span>
@@ -53,7 +53,7 @@
                         @foreach($allDestinations as $destination)
                         <label class="flex items-center gap-3 cursor-pointer group">
                             <input type="checkbox" name="destinations[]" value="{{ $destination->id }}" onchange="this.form.submit()" {{ in_array($destination->id, request('destinations', [])) ? 'checked' : '' }} class="w-4 h-4 rounded accent-yellow-400 cursor-pointer bg-black/20 border-white/20">
-                            <span class="text-sm text-emerald-100/80 group-hover:text-white transition">{{ $destination->name }}</span>
+                            <span class="text-sm text-[#F4F2EC]/80 group-hover:text-white transition">{{ $destination->name }}</span>
                         </label>
                         @endforeach
                     </div>
@@ -68,10 +68,10 @@
                         @forelse($allTripTypes as $tripType)
                         <label class="flex items-center gap-3 cursor-pointer group">
                             <input type="checkbox" name="trip_types[]" value="{{ $tripType }}" onchange="this.form.submit()" {{ in_array($tripType, request('trip_types', [])) ? 'checked' : '' }} class="w-4 h-4 rounded accent-yellow-400 cursor-pointer bg-black/20 border-white/20">
-                            <span class="text-sm text-emerald-100/80 group-hover:text-white transition">{{ ucfirst($tripType) }}</span>
+                            <span class="text-sm text-[#F4F2EC]/80 group-hover:text-white transition">{{ ucfirst($tripType) }}</span>
                         </label>
                         @empty
-                        <span class="text-sm text-emerald-100/50">No trip types available</span>
+                        <span class="text-sm text-[#B8BEB7]/60">No trip types available</span>
                         @endforelse
                     </div>
                 </div>
@@ -85,10 +85,10 @@
                         @forelse($allThemes as $theme)
                         <label class="flex items-center gap-3 cursor-pointer group">
                             <input type="checkbox" name="themes[]" value="{{ $theme }}" onchange="this.form.submit()" {{ in_array($theme, request('themes', [])) ? 'checked' : '' }} class="w-4 h-4 rounded accent-yellow-400 cursor-pointer bg-black/20 border-white/20">
-                            <span class="text-sm text-emerald-100/80 group-hover:text-white transition">{{ ucfirst($theme) }}</span>
+                            <span class="text-sm text-[#F4F2EC]/80 group-hover:text-white transition">{{ ucfirst($theme) }}</span>
                         </label>
                         @empty
-                        <span class="text-sm text-emerald-100/50">No themes available</span>
+                        <span class="text-sm text-[#B8BEB7]/60">No themes available</span>
                         @endforelse
                     </div>
                 </div>
@@ -98,7 +98,7 @@
         <!-- Right Side: Tours Grid -->
         <div class="flex-1">
             <div class="mb-6 reveal-up delay-200">
-                <h2 class="text-2xl font-bold text-white">Tailor <span class="text-emerald-100/60 font-light">Made Tours</span></h2>
+                <h2 class="text-2xl font-bold text-white">Tailor <span class="text-[#B8BEB7]/75 font-light">Made Tours</span></h2>
             </div>
 
             <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -112,13 +112,13 @@
                             <img src="{{ Str::startsWith($tour->image_url, 'http') ? $tour->image_url : Storage::url($tour->image_url) }}" alt="{{ $tour->title }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
                         @else
                             <div class="w-full h-full bg-emerald-900/20 flex items-center justify-center p-4 text-center">
-                                <span class="text-emerald-500 font-medium">{{ $tour->title }}</span>
+                                <span class="text-[#C9A24A] font-medium">{{ $tour->title }}</span>
                             </div>
                         @endif
                     </div>
                     <div class="p-5 flex flex-col flex-1">
                         <div class="flex justify-between items-center mb-3">
-                            {{-- <div class="flex items-center gap-1 text-emerald-400 text-xs font-medium">
+                            {{-- <div class="flex items-center gap-1 text-[#C9A24A] text-xs font-medium">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                                 {{ $tour->destination?->name ?? 'Sri Lanka' }}
                             </div> --}}
@@ -126,7 +126,7 @@
                         </div>
                         <h3 class="text-lg font-bold text-white mb-6 flex-1 group-hover:text-yellow-400 transition-colors">{{ $tour->duration_days }} Days - {{ $tour->title }}</h3>
                         <div class="flex justify-between items-end mt-auto pt-4 border-t border-white/10">
-                            <span class="text-emerald-100/60 text-xs">Starting From</span>
+                            <span class="text-[#B8BEB7]/75 text-xs">Starting From</span>
                             <span class="text-white font-bold tracking-wide">{{ $selectedCurrency }} {{ number_format($tour->price * $exchangeRate) }}</span>
                         </div>
                     </div>
@@ -136,7 +136,7 @@
 
             <!-- Load More Button -->
             <div class="mt-12 flex justify-center reveal-up">
-                <button class="bg-black text-white hover:bg-yellow-400 hover:text-black font-semibold text-sm px-10 py-3 rounded-full transition-colors shadow-[0_0_20px_rgba(250,204,21,0.1)] hover:shadow-[0_0_20px_rgba(250,204,21,0.3)]">
+                <button class="bg-black text-white hover:bg-yellow-400 hover:text-black font-semibold text-sm px-10 py-3 rounded-full transition-colors shadow-[0_0_20px_rgba(201,162,74,0.1)] hover:shadow-[0_0_20px_rgba(201,162,74,0.3)]">
                     Load More
                 </button>
             </div>

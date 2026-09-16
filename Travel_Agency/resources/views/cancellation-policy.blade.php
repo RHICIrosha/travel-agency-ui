@@ -4,7 +4,7 @@
 <style>
 /* ── Legal page base (Orange Theme) ───────────────────────── */
 .legal-hero {
-    background: linear-gradient(135deg, rgba(251,146,60,.06) 0%, rgba(250,204,21,.04) 100%);
+    background: linear-gradient(135deg, rgba(251,146,60,.06) 0%, rgba(201,162,74,.04) 100%);
     border-bottom: 1px solid rgba(255,255,255,.07);
 }
 .legal-badge {

@@ -4,7 +4,7 @@
 <main class="relative overflow-hidden pt-32 pb-20 mx-auto max-w-7xl px-6 lg:px-10">
     
     <!-- Breadcrumbs -->
-    <div class="flex items-center gap-2 text-xs text-emerald-100/60 mb-6 reveal-up">
+    <div class="flex items-center gap-2 text-xs text-[#B8BEB7]/75 mb-6 reveal-up">
         <a href="/" class="hover:text-yellow-400 transition">Home</a>
         <span>/</span>
         <span class="text-white">Contact</span>
@@ -12,8 +12,8 @@
 
     <!-- Page Title -->
     <div class="mb-12 reveal-up">
-        <h1 class="text-4xl font-bold text-white sm:text-5xl mb-4">Get a <span class="text-emerald-100/60 font-light">Quote</span></h1>
-        <p class="text-sm text-emerald-100/70 max-w-2xl leading-relaxed">
+        <h1 class="text-4xl font-bold text-white sm:text-5xl mb-4">Get a <span class="text-[#B8BEB7]/75 font-light">Quote</span></h1>
+        <p class="text-sm text-[#F4F2EC]/70 max-w-2xl leading-relaxed">
             Our dedicated team of local experts are available 24/7, ready to provide assistance whenever you need it. Fill out the form below and we will design your perfect itinerary.
         </p>
     </div>
@@ -26,31 +26,31 @@
             <!-- Info Card 1: Customer Support -->
             <div class="glass-panel shine-border rounded-[2rem] p-8 relative overflow-hidden">
                 <div class="absolute -right-6 -top-6 w-24 h-24 bg-yellow-400/10 rounded-full blur-2xl"></div>
-                <div class="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30 mb-6 text-xl">
+                <div class="w-12 h-12 rounded-full bg-[#2A362F]/50 flex items-center justify-center border border-[#2A362F] mb-6 text-xl">
                     📞
                 </div>
                 <h3 class="text-xl font-bold text-white mb-2">24/7 Support</h3>
-                <p class="text-sm text-emerald-100/60 mb-4">Speak directly to our destination experts anytime.</p>
+                <p class="text-sm text-[#B8BEB7]/75 mb-4">Speak directly to our destination experts anytime.</p>
                 <a href="tel:{{ preg_replace('/[^0-9+]/', '', $siteSettings->contact_phone ?? '+94 77 123 4567') }}" class="text-lg font-semibold text-yellow-400 hover:text-yellow-300 transition">{{ $siteSettings->contact_phone ?? '+94 77 123 4567' }}</a>
             </div>
 
             <!-- Info Card 2: Email -->
             <div class="glass-panel shine-border rounded-[2rem] p-8 relative overflow-hidden">
-                <div class="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30 mb-6 text-xl">
+                <div class="w-12 h-12 rounded-full bg-[#2A362F]/50 flex items-center justify-center border border-[#2A362F] mb-6 text-xl">
                     ✉️
                 </div>
                 <h3 class="text-xl font-bold text-white mb-2">Email Us</h3>
-                <p class="text-sm text-emerald-100/60 mb-4">We usually reply within 2 hours during business days.</p>
+                <p class="text-sm text-[#B8BEB7]/75 mb-4">We usually reply within 2 hours during business days.</p>
                 <a href="mailto:{{ $siteSettings->contact_email ?? 'hello@sanduntravels.com' }}" class="text-lg font-semibold text-yellow-400 hover:text-yellow-300 transition">{{ $siteSettings->contact_email ?? 'hello@sanduntravels.com' }}</a>
             </div>
 
             <!-- Info Card 3: Headquarters -->
             <div class="glass-panel shine-border rounded-[2rem] p-8 relative overflow-hidden">
-                <div class="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center border border-emerald-500/30 mb-6 text-xl">
+                <div class="w-12 h-12 rounded-full bg-[#2A362F]/50 flex items-center justify-center border border-[#2A362F] mb-6 text-xl">
                     📍
                 </div>
                 <h3 class="text-xl font-bold text-white mb-2">Headquarters</h3>
-                <p class="text-sm text-emerald-100/60 leading-relaxed">
+                <p class="text-sm text-[#B8BEB7]/75 leading-relaxed">
                     {!! nl2br(e($siteSettings->contact_address ?? "123 Paradise Avenue,\nColombo 03,\nSri Lanka")) !!}
                 </p>
             </div>
@@ -63,7 +63,7 @@
             <h2 class="text-2xl font-bold text-white mb-8 border-b border-white/10 pb-4">Personalised Quote Form</h2>
             
             @if (session('success'))
-                <div class="mb-8 p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-sm flex items-start gap-3">
+                <div class="mb-8 p-5 rounded-2xl bg-[#2A362F]/30 border border-[#2A362F]/60 text-emerald-300 text-sm flex items-start gap-3">
                     <span class="text-lg">✅</span>
                     <div>
                         <strong class="block font-bold text-white mb-1">Quote Request Sent!</strong>
@@ -92,14 +92,14 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Full Name -->
                     <div>
-                        <label class="block text-xs text-emerald-100/60 mb-2 font-medium uppercase tracking-wider">Full Name</label>
+                        <label class="block text-xs text-[#B8BEB7]/75 mb-2 font-medium uppercase tracking-wider">Full Name</label>
                         <input type="text" name="name" placeholder="John Jackson" value="{{ old('name') }}" required 
                             class="w-full bg-black/30 border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-emerald-100/30 focus:outline-none focus:border-yellow-400 focus:bg-black/50 transition">
                     </div>
                     
                     <!-- Email Address -->
                     <div>
-                        <label class="block text-xs text-emerald-100/60 mb-2 font-medium uppercase tracking-wider">Email Address</label>
+                        <label class="block text-xs text-[#B8BEB7]/75 mb-2 font-medium uppercase tracking-wider">Email Address</label>
                         <input type="email" name="email" placeholder="Hello@outlook.com" value="{{ old('email') }}" required 
                             class="w-full bg-black/30 border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-emerald-100/30 focus:outline-none focus:border-yellow-400 focus:bg-black/50 transition">
                     </div>
@@ -108,14 +108,14 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Phone Number -->
                     <div>
-                        <label class="block text-xs text-emerald-100/60 mb-2 font-medium uppercase tracking-wider">Phone Number</label>
+                        <label class="block text-xs text-[#B8BEB7]/75 mb-2 font-medium uppercase tracking-wider">Phone Number</label>
                         <input type="tel" name="phone" placeholder="+1 (555) 000-0000" value="{{ old('phone') }}" required 
                             class="w-full bg-black/30 border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-emerald-100/30 focus:outline-none focus:border-yellow-400 focus:bg-black/50 transition">
                     </div>
 
                     <!-- Destination / Tour Select -->
                     <div>
-                        <label class="block text-xs text-emerald-100/60 mb-2 font-medium uppercase tracking-wider">Destination or Tour Package</label>
+                        <label class="block text-xs text-[#B8BEB7]/75 mb-2 font-medium uppercase tracking-wider">Destination or Tour Package</label>
                         <div class="relative">
                             <select name="destination" id="destination-select" required onchange="handleDestinationChange(this)"
                                 class="w-full bg-black/30 border border-white/10 rounded-xl px-5 py-3.5 text-white focus:outline-none focus:border-yellow-400 focus:bg-black/50 transition appearance-none cursor-pointer">
@@ -149,7 +149,7 @@
                                 @endif
                             </select>
                             <!-- Custom Select Arrow -->
-                            <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-emerald-100/50">
+                            <div class="absolute inset-y-0 right-0 flex items-center px-4 pointer-events-none text-[#B8BEB7]/60">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </div>
                         </div>
@@ -158,7 +158,7 @@
 
                 <!-- Custom Destination List Textarea (Initially Hidden) -->
                 <div id="custom-destination-group" class="hidden">
-                    <label class="block text-xs text-emerald-100/60 mb-2 font-medium uppercase tracking-wider">Your Custom Destination List</label>
+                    <label class="block text-xs text-[#B8BEB7]/75 mb-2 font-medium uppercase tracking-wider">Your Custom Destination List</label>
                     <textarea id="custom-destination-textarea" placeholder="Describe your route or enter the places you want to visit (e.g. Sigiriya, Ella, Galle, Nuwara Eliya)" 
                         class="w-full bg-black/30 border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-emerald-100/30 focus:outline-none focus:border-yellow-400 focus:bg-black/50 transition" rows="3"></textarea>
                 </div>
@@ -180,8 +180,8 @@
                         Get a personalised quote in 2 hours
                     </button>
                     
-                    <p class="text-center text-xs text-emerald-100/50 flex items-center justify-center gap-2 mt-2">
-                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <p class="text-center text-xs text-[#B8BEB7]/60 flex items-center justify-center gap-2 mt-2">
+                        <svg class="w-4 h-4 text-[#C9A24A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                         We guarantee that your information will not be shared with any third parties.
                     </p>
                 </div>

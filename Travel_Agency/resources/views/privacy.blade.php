@@ -4,15 +4,15 @@
 <style>
 /* ── Legal page base ──────────────────────────────────── */
 .legal-hero {
-    background: linear-gradient(135deg, rgba(52,211,153,.06) 0%, rgba(250,204,21,.04) 100%);
+    background: linear-gradient(135deg, rgba(201,162,74,.06) 0%, rgba(201,162,74,.04) 100%);
     border-bottom: 1px solid rgba(255,255,255,.07);
 }
 .legal-badge {
     display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.25);
+    background: rgba(201,162,74,.1); border: 1px solid rgba(201,162,74,.25);
     border-radius: 99px; padding: 6px 16px;
     font-size: .72rem; font-weight: 700; letter-spacing: .12em;
-    text-transform: uppercase; color: #34d399;
+    text-transform: uppercase; color: #C9A24A;
 }
 .toc-card {
     background: rgba(255,255,255,.04);
@@ -28,7 +28,7 @@
     text-decoration: none; transition: all .2s;
 }
 .toc-link:hover { color: #fff; background: rgba(255,255,255,.06); }
-.toc-link.active { color: #facc15; background: rgba(250,204,21,.08); }
+.toc-link.active { color: #C9A24A; background: rgba(201,162,74,.08); }
 
 /* ── Section cards ────────────────────────────────────── */
 .section-card {
@@ -39,7 +39,7 @@
     transition: border-color .3s;
     scroll-margin-top: 8rem;
 }
-.section-card:hover { border-color: rgba(52,211,153,.2); }
+.section-card:hover { border-color: rgba(201,162,74,.2); }
 .section-card h2 {
     font-size: 1.2rem; font-weight: 700; color: #fff;
     display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;
@@ -47,7 +47,7 @@
 .section-icon {
     width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.2);
+    background: rgba(201,162,74,.12); border: 1px solid rgba(201,162,74,.2);
     font-size: 1rem;
 }
 .section-card p {
@@ -65,19 +65,19 @@
 }
 .section-card ul li::before {
     content: '✦';
-    color: #34d399; font-size: .65rem; margin-top: 5px; flex-shrink: 0;
+    color: #C9A24A; font-size: .65rem; margin-top: 5px; flex-shrink: 0;
 }
 .highlight-box {
-    background: rgba(250,204,21,.06); border: 1px solid rgba(250,204,21,.2);
+    background: rgba(201,162,74,.06); border: 1px solid rgba(201,162,74,.2);
     border-radius: 1rem; padding: 1rem 1.25rem; margin: 1rem 0;
     font-size: .8rem; color: rgba(255,255,255,.65); line-height: 1.7;
 }
-.highlight-box strong { color: #facc15; }
+.highlight-box strong { color: #C9A24A; }
 .safe-badge {
     display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.2);
+    background: rgba(201,162,74,.1); border: 1px solid rgba(201,162,74,.2);
     border-radius: 99px; padding: 5px 12px;
-    font-size: .75rem; color: #34d399; font-weight: 600;
+    font-size: .75rem; color: #C9A24A; font-weight: 600;
 }
 </style>
 
@@ -116,16 +116,16 @@
             <div class="toc-card">
                 <p class="text-xs font-bold uppercase tracking-widest text-white/35 mb-4">Contents</p>
                 <nav class="flex flex-col gap-1">
-                    <a href="#info-collected"    class="toc-link"><span class="text-emerald-400">01</span> Information We Collect</a>
-                    <a href="#how-we-use"        class="toc-link"><span class="text-emerald-400">02</span> How We Use Information</a>
-                    <a href="#data-sharing"      class="toc-link"><span class="text-emerald-400">03</span> Data Sharing</a>
-                    <a href="#cookies"           class="toc-link"><span class="text-emerald-400">04</span> Cookies</a>
-                    <a href="#data-security"     class="toc-link"><span class="text-emerald-400">05</span> Data Security</a>
-                    <a href="#your-rights"       class="toc-link"><span class="text-emerald-400">06</span> Your Rights</a>
-                    <a href="#data-retention"    class="toc-link"><span class="text-emerald-400">07</span> Data Retention</a>
-                    <a href="#third-party"       class="toc-link"><span class="text-emerald-400">08</span> Third-Party Links</a>
-                    <a href="#children"          class="toc-link"><span class="text-emerald-400">09</span> Children's Privacy</a>
-                    <a href="#pp-contact"        class="toc-link"><span class="text-emerald-400">10</span> Contact Us</a>
+                    <a href="#info-collected"    class="toc-link"><span class="text-[#C9A24A]">01</span> Information We Collect</a>
+                    <a href="#how-we-use"        class="toc-link"><span class="text-[#C9A24A]">02</span> How We Use Information</a>
+                    <a href="#data-sharing"      class="toc-link"><span class="text-[#C9A24A]">03</span> Data Sharing</a>
+                    <a href="#cookies"           class="toc-link"><span class="text-[#C9A24A]">04</span> Cookies</a>
+                    <a href="#data-security"     class="toc-link"><span class="text-[#C9A24A]">05</span> Data Security</a>
+                    <a href="#your-rights"       class="toc-link"><span class="text-[#C9A24A]">06</span> Your Rights</a>
+                    <a href="#data-retention"    class="toc-link"><span class="text-[#C9A24A]">07</span> Data Retention</a>
+                    <a href="#third-party"       class="toc-link"><span class="text-[#C9A24A]">08</span> Third-Party Links</a>
+                    <a href="#children"          class="toc-link"><span class="text-[#C9A24A]">09</span> Children's Privacy</a>
+                    <a href="#pp-contact"        class="toc-link"><span class="text-[#C9A24A]">10</span> Contact Us</a>
                 </nav>
                 <div class="mt-6 pt-5 border-t border-white/8">
                     <a href="/terms" class="text-xs text-white/35 hover:text-yellow-400 transition flex items-center gap-1.5">
@@ -149,7 +149,7 @@
                     <li>Photos voluntarily submitted with reviews (stored securely)</li>
                     <li>IP address, browser type, and device information (via server logs)</li>
                 </ul>
-                <p>We do <strong style="color:#34d399">not</strong> collect payment card details directly — all payments are processed through secure third-party providers.</p>
+                <p>We do <strong style="color:#C9A24A">not</strong> collect payment card details directly — all payments are processed through secure third-party providers.</p>
             </div>
 
             <div class="section-card" id="how-we-use">

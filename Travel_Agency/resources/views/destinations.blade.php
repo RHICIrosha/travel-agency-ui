@@ -15,9 +15,9 @@
 
 <main class="relative overflow-hidden pt-24 pb-20 mx-auto max-w-7xl px-6 lg:px-10 font-sans">
     
-    <div class="flex items-center gap-2 text-xs text-emerald-100/60 mb-6 reveal-up tracking-wider uppercase font-medium">
+    <div class="flex items-center gap-2 text-xs text-[#B8BEB7]/75 mb-6 reveal-up tracking-wider uppercase font-medium">
         <a href="/" class="hover:text-yellow-400 transition-colors duration-300">Home</a>
-        <span class="text-emerald-500/50">/</span>
+        <span class="text-[#C9A24A]/50">/</span>
         <span class="text-white">Destinations</span>
     </div>
 
@@ -31,16 +31,16 @@
     <div class="relative rounded-[2.5rem] overflow-hidden mb-20 reveal-up min-h-[55vh] flex items-center justify-center p-8 lg:p-16 border border-white/5 shadow-2xl">
         <img src="{{ $heroImage }}" alt="Sri Lanka Nature" class="absolute inset-0 w-full h-full object-cover">
         
-        <div class="absolute inset-0 bg-gradient-to-b from-[#020a05]/95 via-emerald-950/85 to-[#020a05]/95"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0B0F0D]/95 via-emerald-950/85 to-[#0B0F0D]/95"></div>
         
         <div class="absolute inset-0 bg-noise opacity-[0.04] mix-blend-overlay pointer-events-none"></div>
         
         <div class="relative z-10 text-center max-w-4xl mx-auto flex flex-col items-center">
-            <span class="text-emerald-400 font-medium tracking-[0.2em] text-sm mb-4 uppercase">{{ $settings->destinations_hero_subtitle ?? 'Discover The Pearl' }}</span>
+            <span class="text-[#C9A24A] font-medium tracking-[0.2em] text-sm mb-4 uppercase">{{ $settings->destinations_hero_subtitle ?? 'Discover The Pearl' }}</span>
             <h1 class="text-5xl font-serif font-bold text-white sm:text-6xl lg:text-7xl mb-6 tracking-tight drop-shadow-xl">
                 {!! str_replace('Sri Lanka', '<span class="text-emerald-300 font-medium italic">Sri Lanka</span>', nl2br(e($settings->destinations_hero_title ?? 'Explore Sri Lanka'))) !!}
             </h1>
-            <p class="text-base sm:text-lg text-emerald-50/80 max-w-2xl leading-relaxed font-light">
+            <p class="text-base sm:text-lg text-[#F4F2EC]/80 max-w-2xl leading-relaxed font-light">
                 From golden sun-kissed beaches to misty ancient mountains, discover the absolute best locations to add to your ultimate Sri Lankan itinerary.
             </p>
         </div>
@@ -48,10 +48,10 @@
 
     <section class="mb-24">
         <div class="flex items-center gap-4 mb-10 reveal-up">
-            <div class="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+            <div class="w-10 h-10 rounded-full bg-[#2A362F]/30 flex items-center justify-center border border-[#2A362F]/60">
                 <span class="text-xl">📸</span>
             </div>
-            <h2 class="text-3xl font-serif font-bold text-white">Most Popular <span class="text-emerald-400 font-light italic">Destinations</span></h2>
+            <h2 class="text-3xl font-serif font-bold text-white">Most Popular <span class="text-[#C9A24A] font-light italic">Destinations</span></h2>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6 group/grid perspective-1000">
@@ -75,14 +75,14 @@
                     <img src="{{ $imgSrc }}" alt="{{ $destination->name }}" class="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-110">
                 @else
                     <div class="w-full h-full bg-emerald-900/20 flex items-center justify-center p-4 text-center">
-                        <span class="text-emerald-500 font-medium">{{ $destination->name }}</span>
+                        <span class="text-[#C9A24A] font-medium">{{ $destination->name }}</span>
                     </div>
                 @endif
                 <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent pointer-events-none opacity-90"></div>
                 
                 <div class="absolute bottom-6 left-6 right-6 pointer-events-none transform transition-transform duration-500 group-hover:translate-y-0">
                     <h3 class="text-white font-serif font-bold text-xl leading-snug drop-shadow-lg">{{ $destination->name }}</h3>
-                    <div class="h-1 w-8 bg-emerald-500 rounded-full mt-3 opacity-0 transition-opacity duration-300 dest-card-indicator"></div>
+                    <div class="h-1 w-8 rounded-full mt-3 opacity-0 transition-opacity duration-300 dest-card-indicator" style="background:#C9A24A;"></div>
                 </div>
             </div>
             @endforeach
@@ -91,10 +91,10 @@
 
     <section>
         <div class="flex items-center gap-4 mb-12 border-t border-white/5 pt-16 reveal-up">
-            <div class="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20">
+            <div class="w-10 h-10 rounded-full bg-[#2A362F]/30 flex items-center justify-center border border-[#2A362F]/60">
                 <span class="text-xl">🗺️</span>
             </div>
-            <h2 class="text-3xl font-serif font-bold text-white">The Master <span class="text-emerald-400 font-light italic">List</span></h2>
+            <h2 class="text-3xl font-serif font-bold text-white">The Master <span class="text-[#C9A24A] font-light italic">List</span></h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -106,31 +106,31 @@
                 $locationsByRegion = $category->locations->groupBy('region');
                 $hasRegions = !$locationsByRegion->has('');
             @endphp
-            <div class="glass-panel shine-border rounded-[2rem] overflow-hidden flex flex-col reveal-up {{ $listDelay }} border border-white/5 shadow-xl hover:border-emerald-500/20 transition-colors duration-500">
+            <div class="glass-panel shine-border rounded-[2rem] overflow-hidden flex flex-col reveal-up {{ $listDelay }} border border-white/5 shadow-xl hover:border-[#2A362F]/60 transition-colors duration-500">
                 <div class="h-52 overflow-hidden relative group">
                     @if(!empty($category->image_url))
                         <img src="{{ str_starts_with($category->image_url, 'http') ? $category->image_url : Storage::url($category->image_url) }}" alt="{{ $category->name }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                     @else
-                        <div class="w-full h-full bg-emerald-950/40 flex items-center justify-center p-4 text-center">
-                            <span class="text-emerald-500 font-medium">{{ $category->name }}</span>
+                        <div class="w-full h-full bg-[#0B0F0D]/40 flex items-center justify-center p-4 text-center">
+                            <span class="text-[#C9A24A] font-medium">{{ $category->name }}</span>
                         </div>
                     @endif
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#020a05] via-[#020a05]/50 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0B0F0D] via-[#0B0F0D]/50 to-transparent"></div>
                     <h3 class="absolute bottom-5 left-6 text-2xl font-serif font-bold text-white flex items-center gap-3 drop-shadow-md">
                         <span class="text-2xl drop-shadow-none">{{ $category->icon }}</span> {{ $category->name }}
                     </h3>
                 </div>
                 
-                <div class="p-7 flex-1 bg-[#020a05] relative">
+                <div class="p-7 flex-1 bg-[#0B0F0D] relative">
                     <div class="absolute inset-0 bg-noise opacity-[0.02] pointer-events-none"></div>
                     
                     @if($hasRegions)
                         @foreach($locationsByRegion as $region => $locations)
                         <div class="mb-6 relative z-10 last:mb-0">
-                            <h4 class="text-[10px] font-bold text-emerald-400/80 uppercase tracking-[0.15em] mb-3">{{ $region }}</h4>
+                            <h4 class="text-[10px] font-bold text-[#C9A24A]/80 uppercase tracking-[0.15em] mb-3">{{ $region }}</h4>
                             <div class="flex flex-wrap gap-2">
                                 @foreach($locations as $location)
-                                <span class="bg-white/[0.03] border border-white/10 text-emerald-50 text-xs px-3.5 py-1.5 rounded-full hover:bg-emerald-500/20 hover:border-emerald-500/40 hover:text-white transition-all duration-300 cursor-pointer shadow-sm">
+                                <span class="bg-white/[0.03] border border-white/10 text-[#F4F2EC] text-xs px-3.5 py-1.5 rounded-full hover:bg-[#2A362F]/50 hover:border-emerald-500/40 hover:text-white transition-all duration-300 cursor-pointer shadow-sm">
                                     {{ $location->name }}
                                 </span>
                                 @endforeach
@@ -140,7 +140,7 @@
                     @else
                         <div class="flex flex-wrap gap-2 relative z-10">
                             @foreach($locationsByRegion->get('') ?? [] as $location)
-                            <span class="bg-emerald-500/10 border border-emerald-500/20 text-emerald-100 text-xs px-3.5 py-1.5 rounded-full hover:bg-emerald-500/30 transition-all duration-300 cursor-pointer">
+                            <span class="bg-[#2A362F]/30 border border-[#2A362F]/60 text-[#F4F2EC] text-xs px-3.5 py-1.5 rounded-full hover:bg-[#2A362F]/60 transition-all duration-300 cursor-pointer">
                                 {{ $location->name }}
                             </span>
                             @endforeach
@@ -154,15 +154,15 @@
 </main>
 
 <div id="dest-popover" class="fixed z-[9999] pointer-events-none opacity-0 scale-95 transition-all duration-300 ease-out font-sans" style="width:480px; max-width:92vw;">
-    <div class="flex rounded-[1.75rem] overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.8)] border border-white/10 backdrop-blur-3xl bg-[#020a05]/85">
+    <div class="flex rounded-[1.75rem] overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.8)] border border-white/10 backdrop-blur-3xl bg-[#0B0F0D]/85">
         <div id="dest-popover-img-wrap" class="w-2/5 shrink-0 relative min-h-[220px]">
             <img id="dest-popover-img" src="" alt="" class="absolute inset-0 w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-r from-transparent to-[#020a05]/90"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent to-[#0B0F0D]/90"></div>
         </div>
         <div class="w-3/5 p-7 flex flex-col justify-center gap-3">
-            <span class="text-[10px] font-bold text-emerald-500 uppercase tracking-widest">Featured</span>
+            <span class="text-[10px] font-bold text-[#C9A24A] uppercase tracking-widest">Featured</span>
             <h3 id="dest-popover-name" class="text-2xl font-serif font-bold text-white leading-tight drop-shadow-md"></h3>
-            <p id="dest-popover-desc" class="text-[13px] text-emerald-50/70 leading-relaxed font-light line-clamp-4"></p>
+            <p id="dest-popover-desc" class="text-[13px] text-[#F4F2EC]/70 leading-relaxed font-light line-clamp-4"></p>
         </div>
     </div>
 </div>

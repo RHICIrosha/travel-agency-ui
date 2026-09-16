@@ -4,7 +4,7 @@
 <main class="relative overflow-hidden pt-32 pb-20 mx-auto max-w-7xl px-6 lg:px-10">
     
     <!-- Breadcrumbs -->
-    <div class="flex items-center gap-2 text-xs text-emerald-100/60 mb-6 reveal-up">
+    <div class="flex items-center gap-2 text-xs text-[#B8BEB7]/75 mb-6 reveal-up">
         <a href="/" class="hover:text-yellow-400 transition">Home</a>
         <span>/</span>
         <span class="text-white">FAQ</span>
@@ -12,8 +12,8 @@
 
     <!-- Page Title -->
     <div class="mb-10 reveal-up">
-        <h1 class="text-4xl font-bold text-white sm:text-5xl mb-4">Frequently Asked <span class="text-emerald-100/60 font-light">Questions</span></h1>
-        <p class="text-sm text-emerald-100/70 max-w-3xl leading-relaxed">
+        <h1 class="text-4xl font-bold text-white sm:text-5xl mb-4">Frequently Asked <span class="text-[#B8BEB7]/75 font-light">Questions</span></h1>
+        <p class="text-sm text-[#F4F2EC]/70 max-w-3xl leading-relaxed">
             Welcome to Zenora Travels! We're excited to have you with us. For any questions you may have, please explore our FAQ page where you'll find helpful answers and information.
         </p>
     </div>
@@ -37,12 +37,12 @@
                             {{ $faq->question }}
                             <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
-                        <div class="px-5 pb-5 text-sm text-emerald-100/70 hidden opacity-0 transition-opacity duration-300">
+                        <div class="px-5 pb-5 text-sm text-[#F4F2EC]/70 hidden opacity-0 transition-opacity duration-300">
                             {!! nl2br(e($faq->answer)) !!}
                         </div>
                     </div>
                     @empty
-                    <p class="text-sm text-emerald-100/70">No FAQs available at the moment.</p>
+                    <p class="text-sm text-[#F4F2EC]/70">No FAQs available at the moment.</p>
                     @endforelse
                 </div>
                 
@@ -56,15 +56,15 @@
             <!-- Section: Destination Based FAQ -->
             {{-- <div>
                 <h2 class="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-                    <span class="text-emerald-400 text-xl">🗺️</span> Destination Based FAQ
+                    <span class="text-[#C9A24A] text-xl">🗺️</span> Destination Based FAQ
                 </h2>
                 <div class="flex flex-wrap gap-3 mb-8">
-                    <button onclick="switchTab('sigiriya')" class="tab-btn px-6 py-2.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition text-sm font-medium" data-tab="sigiriya">Sigiriya</button>
-                    <button onclick="switchTab('ella')" class="tab-btn px-6 py-2.5 rounded-full bg-white/5 text-emerald-100/70 border border-white/10 hover:bg-white/10 hover:text-white transition text-sm font-medium" data-tab="ella">Ella</button>
-                    <button onclick="switchTab('galle')" class="tab-btn px-6 py-2.5 rounded-full bg-white/5 text-emerald-100/70 border border-white/10 hover:bg-white/10 hover:text-white transition text-sm font-medium" data-tab="galle">Galle</button>
-                    <button onclick="switchTab('kandy')" class="tab-btn px-6 py-2.5 rounded-full bg-white/5 text-emerald-100/70 border border-white/10 hover:bg-white/10 hover:text-white transition text-sm font-medium" data-tab="kandy">Kandy</button>
-                    <button onclick="switchTab('yala')" class="tab-btn px-6 py-2.5 rounded-full bg-white/5 text-emerald-100/70 border border-white/10 hover:bg-white/10 hover:text-white transition text-sm font-medium" data-tab="yala">Yala</button>
-                    <button onclick="switchTab('nuwaraeliya')" class="tab-btn px-6 py-2.5 rounded-full bg-white/5 text-emerald-100/70 border border-white/10 hover:bg-white/10 hover:text-white transition text-sm font-medium" data-tab="nuwaraeliya">Nuwara Eliya</button>
+                    <button onclick="switchTab('sigiriya')" class="tab-btn px-6 py-2.5 rounded-full bg-[#2A362F]/50 border border-[#2A362F] hover:bg-[#2A362F] transition text-sm font-medium" style="color:#B8BEB7;" data-tab="sigiriya">Sigiriya</button>
+                    <button onclick="switchTab('ella')" class="tab-btn px-6 py-2.5 rounded-full bg-white/5 text-[#F4F2EC]/70 border border-white/10 hover:bg-white/10 hover:text-white transition text-sm font-medium" data-tab="ella">Ella</button>
+                    <button onclick="switchTab('galle')" class="tab-btn px-6 py-2.5 rounded-full bg-white/5 text-[#F4F2EC]/70 border border-white/10 hover:bg-white/10 hover:text-white transition text-sm font-medium" data-tab="galle">Galle</button>
+                    <button onclick="switchTab('kandy')" class="tab-btn px-6 py-2.5 rounded-full bg-white/5 text-[#F4F2EC]/70 border border-white/10 hover:bg-white/10 hover:text-white transition text-sm font-medium" data-tab="kandy">Kandy</button>
+                    <button onclick="switchTab('yala')" class="tab-btn px-6 py-2.5 rounded-full bg-white/5 text-[#F4F2EC]/70 border border-white/10 hover:bg-white/10 hover:text-white transition text-sm font-medium" data-tab="yala">Yala</button>
+                    <button onclick="switchTab('nuwaraeliya')" class="tab-btn px-6 py-2.5 rounded-full bg-white/5 text-[#F4F2EC]/70 border border-white/10 hover:bg-white/10 hover:text-white transition text-sm font-medium" data-tab="nuwaraeliya">Nuwara Eliya</button>
                 </div>
 
                 <!-- Destination Tab Contents -->
@@ -77,7 +77,7 @@
                                 What is the best time of day to climb Sigiriya Rock?
                                 <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
-                            <div class="px-5 pb-5 text-sm text-emerald-100/70 hidden opacity-0 transition-opacity duration-300">
+                            <div class="px-5 pb-5 text-sm text-[#F4F2EC]/70 hidden opacity-0 transition-opacity duration-300">
                                 It is highly recommended to start climbing early in the morning (around 7:00 AM) or in the late afternoon (around 3:30 PM) to avoid the intense midday heat and the crowds.
                             </div>
                         </div>
@@ -86,7 +86,7 @@
                                 How long does the Sigiriya climb take, and is it difficult?
                                 <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
-                            <div class="px-5 pb-5 text-sm text-emerald-100/70 hidden opacity-0 transition-opacity duration-300">
+                            <div class="px-5 pb-5 text-sm text-[#F4F2EC]/70 hidden opacity-0 transition-opacity duration-300">
                                 The climb to the summit takes about 1.5 to 2 hours in total. There are 1,200 steps to the top. It is moderately challenging but fully accessible to visitors of average fitness.
                             </div>
                         </div>
@@ -99,7 +99,7 @@
                                 How can I see the trains passing the Nine Arch Bridge in Ella?
                                 <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
-                            <div class="px-5 pb-5 text-sm text-emerald-100/70 hidden opacity-0 transition-opacity duration-300">
+                            <div class="px-5 pb-5 text-sm text-[#F4F2EC]/70 hidden opacity-0 transition-opacity duration-300">
                                 Trains pass the bridge several times a day. Your Zenora Travels private guide will check the daily train timetables to ensure we time your visit perfectly to catch the trains passing over the historic arches.
                             </div>
                         </div>
@@ -108,7 +108,7 @@
                                 What are the main hiking routes in Ella?
                                 <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
-                            <div class="px-5 pb-5 text-sm text-emerald-100/70 hidden opacity-0 transition-opacity duration-300">
+                            <div class="px-5 pb-5 text-sm text-[#F4F2EC]/70 hidden opacity-0 transition-opacity duration-300">
                                 Little Adam's Peak is a scenic 1-hour easy hike offering panoramic views. Ella Rock is a more demanding 3-to-4-hour hike through tea fields and railway tracks.
                             </div>
                         </div>
@@ -121,7 +121,7 @@
                                 What are the top things to do in Galle Fort?
                                 <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
-                            <div class="px-5 pb-5 text-sm text-emerald-100/70 hidden opacity-0 transition-opacity duration-300">
+                            <div class="px-5 pb-5 text-sm text-[#F4F2EC]/70 hidden opacity-0 transition-opacity duration-300">
                                 Popular highlights include walking the historic Dutch ramparts, photographing the Galle Lighthouse, visiting colonial-era churches, and exploring boutique shops, cafes, and museums along the cobblestone streets.
                             </div>
                         </div>
@@ -130,7 +130,7 @@
                                 Are there swimmable beaches near Galle?
                                 <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
-                            <div class="px-5 pb-5 text-sm text-emerald-100/70 hidden opacity-0 transition-opacity duration-300">
+                            <div class="px-5 pb-5 text-sm text-[#F4F2EC]/70 hidden opacity-0 transition-opacity duration-300">
                                 Yes! Nearby beaches like Unawatuna Beach, Dalawella Beach, and Jungle Beach offer sheltered, calm waters that are safe and perfect for swimming.
                             </div>
                         </div>
@@ -143,7 +143,7 @@
                                 What is the dress code for the Temple of the Sacred Tooth Relic?
                                 <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
-                            <div class="px-5 pb-5 text-sm text-emerald-100/70 hidden opacity-0 transition-opacity duration-300">
+                            <div class="px-5 pb-5 text-sm text-[#F4F2EC]/70 hidden opacity-0 transition-opacity duration-300">
                                 Both men and women must wear clothing that covers their shoulders and knees. Shoes and hats must be removed before entering the temple grounds. Wearing white or light-colored clothing is highly appreciated.
                             </div>
                         </div>
@@ -152,7 +152,7 @@
                                 When are the ritual service (Pooja) times at the Temple of the Tooth?
                                 <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
-                            <div class="px-5 pb-5 text-sm text-emerald-100/70 hidden opacity-0 transition-opacity duration-300">
+                            <div class="px-5 pb-5 text-sm text-[#F4F2EC]/70 hidden opacity-0 transition-opacity duration-300">
                                 The traditional Pooja services take place daily in the morning (5:30 AM - 7:00 AM and 9:30 AM - 11:00 AM) and in the evening (6:30 PM - 8:00 PM). Visiting during these times lets you witness the ceremonial drumming and rituals.
                             </div>
                         </div>
@@ -165,7 +165,7 @@
                                 What is the probability of seeing a leopard in Yala?
                                 <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
-                            <div class="px-5 pb-5 text-sm text-emerald-100/70 hidden opacity-0 transition-opacity duration-300">
+                            <div class="px-5 pb-5 text-sm text-[#F4F2EC]/70 hidden opacity-0 transition-opacity duration-300">
                                 Yala National Park has one of the highest leopard densities in the world. Sightings are never 100% guaranteed, but going on an early morning safari (6:00 AM) or a late afternoon safari (3:00 PM) offers the best chances.
                             </div>
                         </div>
@@ -174,7 +174,7 @@
                                 Does Yala National Park close during the year?
                                 <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
-                            <div class="px-5 pb-5 text-sm text-emerald-100/70 hidden opacity-0 transition-opacity duration-300">
+                            <div class="px-5 pb-5 text-sm text-[#F4F2EC]/70 hidden opacity-0 transition-opacity duration-300">
                                 Yes, Yala Block 1 normally closes for annual maintenance during the dry season (usually from early September to mid-October). During this time, we redirect safaris to Block 5 or adjacent national parks like Udawalawe or Bundala, which are equally incredible.
                             </div>
                         </div>
@@ -187,7 +187,7 @@
                                 What is the weather like in Nuwara Eliya, and what should I pack?
                                 <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
-                            <div class="px-5 pb-5 text-sm text-emerald-100/70 hidden opacity-0 transition-opacity duration-300">
+                            <div class="px-5 pb-5 text-sm text-[#F4F2EC]/70 hidden opacity-0 transition-opacity duration-300">
                                 Nuwara Eliya is located in the central highlands and has a much cooler climate (ranging from 10°C to 20°C). We strongly recommend packing a light jacket, sweater, and trousers for the cool evenings.
                             </div>
                         </div>
@@ -196,7 +196,7 @@
                                 Can we tour a tea factory and plantation in Nuwara Eliya?
                                 <svg class="w-5 h-5 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                             </button>
-                            <div class="px-5 pb-5 text-sm text-emerald-100/70 hidden opacity-0 transition-opacity duration-300">
+                            <div class="px-5 pb-5 text-sm text-[#F4F2EC]/70 hidden opacity-0 transition-opacity duration-300">
                                 Absolutely! We arrange guided tea factory tours where you can walk through tea gardens, watch how Ceylon tea is processed and graded, and enjoy a fresh cup of tea.
                             </div>
                         </div>
@@ -211,7 +211,7 @@
         <div class="w-full lg:w-1/3 flex flex-col gap-6 lg:sticky lg:top-32 reveal-up delay-200">
             
             <!-- AI Chatbot Interface -->
-            <div class="glass-panel shine-border rounded-[2rem] overflow-hidden flex flex-col h-[450px] bg-gradient-to-b from-emerald-950/40 to-[#020a05]">
+            <div class="glass-panel shine-border rounded-[2rem] overflow-hidden flex flex-col h-[450px] bg-gradient-to-b from-emerald-950/40 to-[#0B0F0D]">
                 
                 <!-- Chat Header -->
                 <div class="bg-black/40 p-4 border-b border-white/10 flex items-center gap-3 relative z-10">
@@ -220,7 +220,7 @@
                     </div>
                     <div>
                         <h3 class="text-white font-bold text-sm">Zenora AI Assistant</h3>
-                        <p class="text-[10px] text-emerald-400 flex items-center gap-1">
+                        <p class="text-[10px] text-[#C9A24A] flex items-center gap-1">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Online 24/7
                         </p>
                     </div>
@@ -230,7 +230,7 @@
                 <div id="ai-chat-window" class="flex-1 p-4 overflow-y-auto flex flex-col gap-4 scroll-smooth text-sm relative z-10">
                     <!-- Default AI Message -->
                     <div class="flex gap-2 w-full">
-                        <div class="bg-white/10 border border-white/5 rounded-2xl rounded-tl-none p-3 text-emerald-50 max-w-[85%] backdrop-blur">
+                        <div class="bg-white/10 border border-white/5 rounded-2xl rounded-tl-none p-3 text-[#F4F2EC] max-w-[85%] backdrop-blur">
                             Hello! I'm your virtual travel assistant. Ask me anything or try one of the questions below! ✨
                         </div>
                     </div>
@@ -246,7 +246,7 @@
 
                     <div class="flex gap-2">
                         <input type="text" id="ai-input" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-yellow-400 text-xs transition" placeholder="Type your question...">
-                        <button id="ai-send-btn" class="bg-yellow-400 hover:bg-yellow-500 text-emerald-950 p-2.5 rounded-xl transition flex items-center justify-center">
+                        <button id="ai-send-btn" class="bg-yellow-400 hover:bg-yellow-500 text-[#0B0F0D] p-2.5 rounded-xl transition flex items-center justify-center">
                             <svg class="w-4 h-4 transform rotate-45 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
                         </button>
                     </div>
@@ -293,12 +293,12 @@
         
         // Toggle tab button states
         document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.className = "tab-btn px-6 py-2.5 rounded-full bg-white/5 text-emerald-100/70 border border-white/10 hover:bg-white/10 hover:text-white transition text-sm font-medium";
+            btn.className = "tab-btn px-6 py-2.5 rounded-full bg-white/5 text-[#F4F2EC]/70 border border-white/10 hover:bg-white/10 hover:text-white transition text-sm font-medium";
         });
         
         const activeBtn = document.querySelector(`[data-tab="${tabId}"]`);
         if(activeBtn) {
-            activeBtn.className = "tab-btn px-6 py-2.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition text-sm font-medium";
+            activeBtn.className = "tab-btn px-6 py-2.5 rounded-full bg-[#2A362F]/50 border border-[#2A362F] hover:bg-[#2A362F] transition text-sm font-medium";
         }
     }
 
@@ -336,7 +336,7 @@
         const shuffled = [...starterQuestions].sort(() => 0.5 - Math.random());
         shuffled.slice(0, 2).forEach(q => {
             const btn = document.createElement('button');
-            btn.className = "bg-white/5 border border-white/10 hover:bg-white/10 hover:text-yellow-400 text-[10px] text-emerald-100/70 px-3 py-1.5 rounded-full transition text-left";
+            btn.className = "bg-white/5 border border-white/10 hover:bg-white/10 hover:text-yellow-400 text-[10px] text-[#F4F2EC]/70 px-3 py-1.5 rounded-full transition text-left";
             btn.innerText = q;
             btn.onclick = () => processUserMessage(q);
             suggestionsContainer.appendChild(btn);
@@ -356,8 +356,8 @@
         const msgDiv = document.createElement('div');
         msgDiv.className = `flex gap-2 w-full ${isUser ? 'justify-end' : ''}`;
         const bubbleClass = isUser
-            ? "bg-emerald-500/20 border border-emerald-500/30 text-white rounded-2xl rounded-tr-none p-3 max-w-[85%] backdrop-blur text-sm"
-            : "bg-white/10 border border-white/5 text-emerald-50 rounded-2xl rounded-tl-none p-3 max-w-[85%] backdrop-blur text-sm";
+            ? "bg-[#2A362F]/50 border border-[#2A362F] text-white rounded-2xl rounded-tr-none p-3 max-w-[85%] backdrop-blur text-sm"
+            : "bg-white/10 border border-white/5 text-[#F4F2EC] rounded-2xl rounded-tl-none p-3 max-w-[85%] backdrop-blur text-sm";
         msgDiv.innerHTML = `<div class="${bubbleClass}">${isUser ? renderText(text) : text}</div>`;
         chatWindow.appendChild(msgDiv);
         chatWindow.scrollTop = chatWindow.scrollHeight;
@@ -370,7 +370,7 @@
         msgDiv.id = 'typing-indicator';
         msgDiv.className = 'flex gap-2 w-full';
         msgDiv.innerHTML = `
-            <div class="bg-white/10 border border-white/5 text-emerald-50 rounded-2xl rounded-tl-none p-3 max-w-[85%] backdrop-blur">
+            <div class="bg-white/10 border border-white/5 text-[#F4F2EC] rounded-2xl rounded-tl-none p-3 max-w-[85%] backdrop-blur">
                 <div class="flex gap-1.5 items-center h-4">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-bounce" style="animation-delay:0s"></span>
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-bounce" style="animation-delay:0.15s"></span>
