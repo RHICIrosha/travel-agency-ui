@@ -176,7 +176,19 @@
 
                 <!-- Submit Button Area -->
                 <div class="mt-6 border-t border-white/10 pt-8 flex flex-col gap-4">
-                    <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold text-lg py-4 rounded-full transition-transform hover:scale-[1.01] shadow-[0_0_20px_rgba(34,197,94,0.2)]">
+                    @if($captchaEnabled)
+                        <div class="h-captcha" data-sitekey="{{ $hcaptchaSiteKey }}" data-theme="dark"></div>
+                        <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+                        @error('captcha')
+                            <p class="text-sm text-red-300">{{ $message }}</p>
+                        @enderror
+                    @else
+                        <p class="text-sm text-amber-300" role="status">
+                            Quote requests are temporarily unavailable because CAPTCHA protection is not configured.
+                        </p>
+                    @endif
+
+                    <button type="submit" @disabled(! $captchaEnabled) class="w-full bg-green-500 hover:bg-green-600 text-white font-bold text-lg py-4 rounded-full transition-transform hover:scale-[1.01] shadow-[0_0_20px_rgba(34,197,94,0.2)]">
                         Get a personalised quote in 2 hours
                     </button>
                     

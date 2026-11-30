@@ -11,13 +11,12 @@ use App\Models\WhyUsItem;
 use App\Models\SiteSetting;
 use App\Models\Faq;
 use App\Mail\ContactSubmissionMail;
+use App\Services\HCaptchaVerifier;
 use Illuminate\Http\Request;
-use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Log;
 
 Route::get('/', function () {
     $settings = HomepageSetting::getSettings();
@@ -133,7 +132,10 @@ Route::get('/contact', function () {
     try {
         $destinations = Destination::all();
         $tours = Tour::all();
-        return view('contact', compact('destinations', 'tours'));
+        $hcaptchaSiteKey = config('services.hcaptcha.site_key');
+        $captchaEnabled = filled($hcaptchaSiteKey) && filled(config('services.hcaptcha.secret_key'));
+
+        return view('contact', compact('destinations', 'tours', 'hcaptchaSiteKey', 'captchaEnabled'));
     } catch (\Throwable $e) {
         return response()->json([
             'error' => $e->getMessage(),
@@ -144,14 +146,27 @@ Route::get('/contact', function () {
     }
 });
 
-Route::post('/contact', function (Request $request) {
+Route::post('/contact', function (Request $request, HCaptchaVerifier $hcaptcha) {
+    if (! $hcaptcha->isConfigured()) {
+        return back()->withInput()->withErrors([
+            'captcha' => 'Quote requests are temporarily unavailable because CAPTCHA protection is not configured.',
+        ]);
+    }
+
     $validated = $request->validate([
         'name' => 'required|string|max:100',
         'email' => 'required|email|max:150',
         'phone' => 'required|string|max:50',
         'destination' => 'required|string|max:100',
         'coupon' => 'nullable|string|max:50',
+        'h-captcha-response' => 'required|string|max:2048',
     ]);
+
+    if (! $hcaptcha->verify($validated['h-captcha-response'])) {
+        return back()->withInput()->withErrors([
+            'captcha' => 'CAPTCHA verification failed or is temporarily unavailable. Please try again.',
+        ]);
+    }
 
     $adminEmail = SiteSetting::getSettings()->contact_email ?? 'hello@zenoratravels.com';
 
@@ -164,21 +179,11 @@ Route::get('/reviews', function () {
     $approvedReviews = Review::approved()->latest()->get();
     $totalReviews = Review::approved()->count();
     $avgRating = Review::approved()->avg('rating') ?? 0;
-    $hcaptchaSiteKey = config('services.hcaptcha.site_key');
-    $captchaEnabled = filled($hcaptchaSiteKey) && filled(config('services.hcaptcha.secret_key'));
 
-    return view('reviews', compact('approvedReviews', 'totalReviews', 'avgRating', 'hcaptchaSiteKey', 'captchaEnabled'));
+    return view('reviews', compact('approvedReviews', 'totalReviews', 'avgRating'));
 });
 
 Route::post('/reviews', function (Request $request) {
-    $hcaptchaSiteKey = config('services.hcaptcha.site_key');
-    $hcaptchaSecret = config('services.hcaptcha.secret_key');
-    if (! filled($hcaptchaSiteKey) || ! filled($hcaptchaSecret)) {
-        return back()->withInput()->withErrors([
-            'captcha' => 'Review submissions are temporarily unavailable because CAPTCHA protection is not configured.',
-        ]);
-    }
-
     $validated = $request->validate([
         'reviewer_name' => 'required|string|max:100',
         'reviewer_email' => 'nullable|email|max:150',
@@ -186,39 +191,9 @@ Route::post('/reviews', function (Request $request) {
         'rating' => 'required|integer|min:1|max:5',
         'mood_emoji' => 'nullable|string|max:10',
         'review_text' => 'required|string|min:20|max:2000',
-        'h-captcha-response' => 'required|string|max:2048',
         'images.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
         'images' => 'nullable|array|max:3',
     ]);
-
-    try {
-        $captchaResponse = Http::asForm()
-            ->timeout(10)
-            ->post('https://api.hcaptcha.com/siteverify', [
-                'secret' => $hcaptchaSecret,
-                'response' => $validated['h-captcha-response'],
-                'sitekey' => $hcaptchaSiteKey,
-            ]);
-    } catch (ConnectionException $exception) {
-        Log::warning('hCaptcha verification request failed.', [
-            'exception' => $exception->getMessage(),
-        ]);
-
-        return back()->withInput()->withErrors([
-            'captcha' => 'We could not verify the CAPTCHA right now. Please try again.',
-        ]);
-    }
-
-    if (! $captchaResponse->successful() || ! $captchaResponse->json('success')) {
-        Log::notice('hCaptcha rejected a review submission.', [
-            'status' => $captchaResponse->status(),
-            'error_codes' => $captchaResponse->json('error-codes', []),
-        ]);
-
-        return back()->withInput()->withErrors([
-            'captcha' => 'Please complete the CAPTCHA before submitting your review.',
-        ]);
-    }
 
     $paths = [];
     if ($request->hasFile('images')) {
