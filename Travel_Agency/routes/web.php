@@ -12,12 +12,12 @@ use App\Models\SiteSetting;
 use App\Models\Faq;
 use App\Mail\ContactSubmissionMail;
 use Illuminate\Http\Request;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Log;
 
 Route::get('/', function () {
     $settings = HomepageSetting::getSettings();
@@ -164,15 +164,16 @@ Route::get('/reviews', function () {
     $approvedReviews = Review::approved()->latest()->get();
     $totalReviews = Review::approved()->count();
     $avgRating = Review::approved()->avg('rating') ?? 0;
-    $turnstileSiteKey = config('services.turnstile.site_key');
-    $turnstileEnabled = filled($turnstileSiteKey) && filled(config('services.turnstile.secret_key'));
+    $hcaptchaSiteKey = config('services.hcaptcha.site_key');
+    $captchaEnabled = filled($hcaptchaSiteKey) && filled(config('services.hcaptcha.secret_key'));
 
-    return view('reviews', compact('approvedReviews', 'totalReviews', 'avgRating', 'turnstileSiteKey', 'turnstileEnabled'));
+    return view('reviews', compact('approvedReviews', 'totalReviews', 'avgRating', 'hcaptchaSiteKey', 'captchaEnabled'));
 });
 
 Route::post('/reviews', function (Request $request) {
-    $turnstileSecret = config('services.turnstile.secret_key');
-    if (! filled(config('services.turnstile.site_key')) || ! filled($turnstileSecret)) {
+    $hcaptchaSiteKey = config('services.hcaptcha.site_key');
+    $hcaptchaSecret = config('services.hcaptcha.secret_key');
+    if (! filled($hcaptchaSiteKey) || ! filled($hcaptchaSecret)) {
         return back()->withInput()->withErrors([
             'captcha' => 'Review submissions are temporarily unavailable because CAPTCHA protection is not configured.',
         ]);
@@ -185,7 +186,7 @@ Route::post('/reviews', function (Request $request) {
         'rating' => 'required|integer|min:1|max:5',
         'mood_emoji' => 'nullable|string|max:10',
         'review_text' => 'required|string|min:20|max:2000',
-        'cf-turnstile-response' => 'required|string|max:2048',
+        'h-captcha-response' => 'required|string|max:2048',
         'images.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
         'images' => 'nullable|array|max:3',
     ]);
@@ -193,12 +194,13 @@ Route::post('/reviews', function (Request $request) {
     try {
         $captchaResponse = Http::asForm()
             ->timeout(10)
-            ->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
-                'secret' => $turnstileSecret,
-                'response' => $validated['cf-turnstile-response'],
+            ->post('https://api.hcaptcha.com/siteverify', [
+                'secret' => $hcaptchaSecret,
+                'response' => $validated['h-captcha-response'],
+                'sitekey' => $hcaptchaSiteKey,
             ]);
     } catch (ConnectionException $exception) {
-        Log::warning('Cloudflare Turnstile verification request failed.', [
+        Log::warning('hCaptcha verification request failed.', [
             'exception' => $exception->getMessage(),
         ]);
 
@@ -208,7 +210,7 @@ Route::post('/reviews', function (Request $request) {
     }
 
     if (! $captchaResponse->successful() || ! $captchaResponse->json('success')) {
-        Log::notice('Cloudflare Turnstile rejected a review submission.', [
+        Log::notice('hCaptcha rejected a review submission.', [
             'status' => $captchaResponse->status(),
             'error_codes' => $captchaResponse->json('error-codes', []),
         ]);

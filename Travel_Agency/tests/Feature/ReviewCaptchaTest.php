@@ -10,29 +10,30 @@ class ReviewCaptchaTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_reviews_page_displays_turnstile_widget_when_configured(): void
+    public function test_reviews_page_displays_hcaptcha_checkbox_when_configured(): void
     {
         config([
-            'services.turnstile.site_key' => 'test-site-key',
-            'services.turnstile.secret_key' => 'test-secret-key',
+            'services.hcaptcha.site_key' => 'test-site-key',
+            'services.hcaptcha.secret_key' => 'test-secret-key',
         ]);
 
         $this->get('/reviews')
             ->assertOk()
-            ->assertSee('class="cf-turnstile"', false)
-            ->assertSee('data-appearance="always"', false)
-            ->assertSee('data-sitekey="test-site-key"', false);
+            ->assertSee('class="h-captcha"', false)
+            ->assertSee('src="https://js.hcaptcha.com/1/api.js"', false)
+            ->assertSee('data-sitekey="test-site-key"', false)
+            ->assertDontSee('cf-turnstile');
     }
 
-    public function test_review_is_created_after_turnstile_verification(): void
+    public function test_review_is_created_after_hcaptcha_verification(): void
     {
         config([
-            'services.turnstile.site_key' => 'test-site-key',
-            'services.turnstile.secret_key' => 'test-secret-key',
+            'services.hcaptcha.site_key' => 'test-site-key',
+            'services.hcaptcha.secret_key' => 'test-secret-key',
         ]);
 
         Http::fake([
-            'challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response(['success' => true]),
+            'api.hcaptcha.com/siteverify' => Http::response(['success' => true]),
         ]);
 
         $response = $this->from('/reviews')->post('/reviews', [
@@ -40,7 +41,7 @@ class ReviewCaptchaTest extends TestCase
             'reviewer_email' => 'taylor@example.com',
             'rating' => 5,
             'review_text' => 'A wonderful trip with unforgettable experiences.',
-            'cf-turnstile-response' => 'valid-turnstile-token',
+            'h-captcha-response' => 'valid-hcaptcha-token',
         ]);
 
         $response->assertRedirect('/reviews');
@@ -51,18 +52,40 @@ class ReviewCaptchaTest extends TestCase
         ]);
 
         Http::assertSent(fn ($request) => $request['secret'] === 'test-secret-key'
-            && $request['response'] === 'valid-turnstile-token');
+            && $request['response'] === 'valid-hcaptcha-token'
+            && $request['sitekey'] === 'test-site-key');
     }
 
-    public function test_review_is_rejected_when_turnstile_verification_fails(): void
+    public function test_review_is_rejected_without_hcaptcha_response(): void
     {
         config([
-            'services.turnstile.site_key' => 'test-site-key',
-            'services.turnstile.secret_key' => 'test-secret-key',
+            'services.hcaptcha.site_key' => 'test-site-key',
+            'services.hcaptcha.secret_key' => 'test-secret-key',
+        ]);
+
+        Http::fake();
+
+        $response = $this->from('/reviews')->post('/reviews', [
+            'reviewer_name' => 'Taylor Traveler',
+            'rating' => 5,
+            'review_text' => 'A wonderful trip with unforgettable experiences.',
+        ]);
+
+        $response->assertRedirect('/reviews');
+        $response->assertSessionHasErrors('h-captcha-response');
+        $this->assertDatabaseCount('reviews', 0);
+        Http::assertNothingSent();
+    }
+
+    public function test_review_is_rejected_when_hcaptcha_verification_fails(): void
+    {
+        config([
+            'services.hcaptcha.site_key' => 'test-site-key',
+            'services.hcaptcha.secret_key' => 'test-secret-key',
         ]);
 
         Http::fake([
-            'challenges.cloudflare.com/turnstile/v0/siteverify' => Http::response([
+            'api.hcaptcha.com/siteverify' => Http::response([
                 'success' => false,
                 'error-codes' => ['invalid-input-response'],
             ]),
@@ -72,7 +95,7 @@ class ReviewCaptchaTest extends TestCase
             'reviewer_name' => 'Taylor Traveler',
             'rating' => 5,
             'review_text' => 'A wonderful trip with unforgettable experiences.',
-            'cf-turnstile-response' => 'invalid-turnstile-token',
+            'h-captcha-response' => 'invalid-hcaptcha-token',
         ]);
 
         $response->assertRedirect('/reviews');
@@ -80,11 +103,11 @@ class ReviewCaptchaTest extends TestCase
         $this->assertDatabaseCount('reviews', 0);
     }
 
-    public function test_review_is_rejected_when_turnstile_is_not_configured(): void
+    public function test_review_is_rejected_when_hcaptcha_is_not_configured(): void
     {
         config([
-            'services.turnstile.site_key' => null,
-            'services.turnstile.secret_key' => null,
+            'services.hcaptcha.site_key' => null,
+            'services.hcaptcha.secret_key' => null,
         ]);
 
         $response = $this->from('/reviews')->post('/reviews', []);

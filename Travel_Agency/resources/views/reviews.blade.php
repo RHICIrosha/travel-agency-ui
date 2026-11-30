@@ -693,10 +693,9 @@
 
             {{-- CAPTCHA --}}
             <div class="mt-6">
-                @if($turnstileEnabled)
-                    <div class="cf-turnstile" data-sitekey="{{ $turnstileSiteKey }}" data-theme="dark" data-appearance="always"></div>
-                    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-                    <p class="mt-2 text-xs text-white/40">Verification may complete automatically for trusted visitors; an interactive challenge appears when needed.</p>
+                @if($captchaEnabled)
+                    <div class="h-captcha" data-sitekey="{{ $hcaptchaSiteKey }}" data-theme="dark"></div>
+                    <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
                     @error('captcha')
                         <p class="mt-2 text-sm text-red-300">{{ $message }}</p>
                     @enderror
@@ -709,7 +708,7 @@
 
             {{-- Submit --}}
             <div class="mt-8 flex items-center gap-4 flex-wrap">
-                <button type="submit" id="submit-btn" @disabled(! $turnstileEnabled)
+                <button type="submit" id="submit-btn" @disabled(! $captchaEnabled)
                         class="inline-flex items-center gap-2.5 px-9 py-4 text-[#0B0F0D] font-bold rounded-full text-sm transition-all duration-300 hover:scale-105 shadow-xl"
                         style="background: linear-gradient(135deg,#C9A24A,#f59e0b); box-shadow: 0 8px 32px rgba(201,162,74,.3)">
                     <span id="submit-text">Submit Review</span>
