@@ -14,8 +14,10 @@ use App\Mail\ContactSubmissionMail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Http\Client\ConnectionException;
 
 Route::get('/', function () {
     $settings = HomepageSetting::getSettings();
@@ -162,11 +164,20 @@ Route::get('/reviews', function () {
     $approvedReviews = Review::approved()->latest()->get();
     $totalReviews = Review::approved()->count();
     $avgRating = Review::approved()->avg('rating') ?? 0;
+    $turnstileSiteKey = config('services.turnstile.site_key');
+    $turnstileEnabled = filled($turnstileSiteKey) && filled(config('services.turnstile.secret_key'));
 
-    return view('reviews', compact('approvedReviews', 'totalReviews', 'avgRating'));
+    return view('reviews', compact('approvedReviews', 'totalReviews', 'avgRating', 'turnstileSiteKey', 'turnstileEnabled'));
 });
 
 Route::post('/reviews', function (Request $request) {
+    $turnstileSecret = config('services.turnstile.secret_key');
+    if (! filled(config('services.turnstile.site_key')) || ! filled($turnstileSecret)) {
+        return back()->withInput()->withErrors([
+            'captcha' => 'Review submissions are temporarily unavailable because CAPTCHA protection is not configured.',
+        ]);
+    }
+
     $validated = $request->validate([
         'reviewer_name' => 'required|string|max:100',
         'reviewer_email' => 'nullable|email|max:150',
@@ -174,9 +185,38 @@ Route::post('/reviews', function (Request $request) {
         'rating' => 'required|integer|min:1|max:5',
         'mood_emoji' => 'nullable|string|max:10',
         'review_text' => 'required|string|min:20|max:2000',
+        'cf-turnstile-response' => 'required|string|max:2048',
         'images.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
         'images' => 'nullable|array|max:3',
     ]);
+
+    try {
+        $captchaResponse = Http::asForm()
+            ->timeout(10)
+            ->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+                'secret' => $turnstileSecret,
+                'response' => $validated['cf-turnstile-response'],
+            ]);
+    } catch (ConnectionException $exception) {
+        Log::warning('Cloudflare Turnstile verification request failed.', [
+            'exception' => $exception->getMessage(),
+        ]);
+
+        return back()->withInput()->withErrors([
+            'captcha' => 'We could not verify the CAPTCHA right now. Please try again.',
+        ]);
+    }
+
+    if (! $captchaResponse->successful() || ! $captchaResponse->json('success')) {
+        Log::notice('Cloudflare Turnstile rejected a review submission.', [
+            'status' => $captchaResponse->status(),
+            'error_codes' => $captchaResponse->json('error-codes', []),
+        ]);
+
+        return back()->withInput()->withErrors([
+            'captcha' => 'Please complete the CAPTCHA before submitting your review.',
+        ]);
+    }
 
     $paths = [];
     if ($request->hasFile('images')) {

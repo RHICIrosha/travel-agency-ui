@@ -691,9 +691,24 @@
 
             </div>
 
+            {{-- CAPTCHA --}}
+            <div class="mt-6">
+                @if($turnstileEnabled)
+                    <div class="cf-turnstile" data-sitekey="{{ $turnstileSiteKey }}" data-theme="dark"></div>
+                    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+                    @error('captcha')
+                        <p class="mt-2 text-sm text-red-300">{{ $message }}</p>
+                    @enderror
+                @else
+                    <p class="text-sm text-amber-300" role="status">
+                        Review submissions are temporarily unavailable because CAPTCHA protection is not configured.
+                    </p>
+                @endif
+            </div>
+
             {{-- Submit --}}
             <div class="mt-8 flex items-center gap-4 flex-wrap">
-                <button type="submit" id="submit-btn"
+                <button type="submit" id="submit-btn" @disabled(! $turnstileEnabled)
                         class="inline-flex items-center gap-2.5 px-9 py-4 text-[#0B0F0D] font-bold rounded-full text-sm transition-all duration-300 hover:scale-105 shadow-xl"
                         style="background: linear-gradient(135deg,#C9A24A,#f59e0b); box-shadow: 0 8px 32px rgba(201,162,74,.3)">
                     <span id="submit-text">Submit Review</span>
