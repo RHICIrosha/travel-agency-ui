@@ -694,8 +694,9 @@
             {{-- CAPTCHA --}}
             <div class="mt-6">
                 @if($turnstileEnabled)
-                    <div class="cf-turnstile" data-sitekey="{{ $turnstileSiteKey }}" data-theme="dark"></div>
+                    <div class="cf-turnstile" data-sitekey="{{ $turnstileSiteKey }}" data-theme="dark" data-appearance="always"></div>
                     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+                    <p class="mt-2 text-xs text-white/40">Verification may complete automatically for trusted visitors; an interactive challenge appears when needed.</p>
                     @error('captcha')
                         <p class="mt-2 text-sm text-red-300">{{ $message }}</p>
                     @enderror

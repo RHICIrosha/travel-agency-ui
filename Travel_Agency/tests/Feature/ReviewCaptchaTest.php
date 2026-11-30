@@ -20,6 +20,7 @@ class ReviewCaptchaTest extends TestCase
         $this->get('/reviews')
             ->assertOk()
             ->assertSee('class="cf-turnstile"', false)
+            ->assertSee('data-appearance="always"', false)
             ->assertSee('data-sitekey="test-site-key"', false);
     }
 
